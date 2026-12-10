@@ -1,6 +1,6 @@
 # Final Delivery Part A — Product overview, setup, and live demonstrations
 
-Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Author: **vieng** (`vienggd`), Issue **#196**. Rubric: `project_final_delivery_v1.pdf` (local copy `docs/final_project_delivery.pdf`) §3.1 (35 pts).
+Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Author: **ninja** (`NinjoMUDA`), Issue **#259**. Rubric: `project_final_delivery_v1.pdf` (local copy `docs/final_project_delivery.pdf`) §3.1 (35 pts).
 
 > **State of this part (10 Dec 2026).** Every feature F-01..F-12 is built, tested and released on `main`. The last release is `v0.4.0-sprint3` (`17211cf`, PR #245, 28 Nov). The code on the staging branch `final` is the same as `17211cf` (only documents changed since). Results that can only exist after the final release are marked **PENDING `v1.0.0`**: the final test run, the redeploy check, the new live screenshots and the video.
 
@@ -80,8 +80,6 @@ Production runs at **`https://food-order-d4jdyxqbca-as.a.run.app`** (`asia-south
 | 1. Pre-redeploy record | Place & pay an order on live `https://food-order-d4jdyxqbca-as.a.run.app` before the final redeploy; capture Order ID, total, and `PAID` status screenshot | **PENDING `v1.0.0`** |
 | 2. Redeploy new Cloud Run revision | Trigger final release merge (`v1.0.0`) or revision rollout; record new Cloud Run revision name and `/api/ready` (`database: connected`) output | **PENDING `v1.0.0`** |
 | 3. Post-redeploy read-back | Reload the live app, open **My orders** and **Operator queue** / **Sales summary**, confirm the exact pre-redeploy order & payment record persists identically | **PENDING `v1.0.0`** |
-
-*(Prior precedent from Lab 6: EN-009_P3 / Vieng already confirmed durable persistence on live Cloud SQL across revision rollouts during Lab 6 `UAT-04` step 9.)*
 
 ## A.4 End-to-end demonstrations (current implemented flows + pending Sprint 3 screens)
 
