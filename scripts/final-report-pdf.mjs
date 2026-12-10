@@ -1,6 +1,6 @@
-// Builds docs/final-delivery/final_delivery_sec131_Est.pdf: cover + navigation + contents,
-// Parts A–E, and complete living documentation & all F-01..F-12 contracts in Appendices (per Final Delivery rubric).
-// Page numbers are real: every section prints on its own first to count its exact pages.
+// Builds docs/final-delivery/final_sec131_EN-033_P4.pdf: cover + navigation + contents, Parts A–E,
+// and the complete engineering documents as appendices (final delivery rubric §4).
+// Page numbers are real: each section prints on its own first to count its exact pages.
 // Usage: node scripts/final-report-pdf.mjs
 import { chromium } from "@playwright/test";
 import { marked } from "marked";
@@ -10,22 +10,22 @@ import { dirname, posix, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const OUT_DIR = "docs/final-delivery";
-const OUT_PDF = `${OUT_DIR}/final_delivery_sec131_Est.pdf`;
+const OUT_PDF = `${OUT_DIR}/final_sec131_EN-033_P4.pdf`;
 const REPO = "https://github.com/vienggd/Food-order";
 const commit = execSync("git rev-parse --short HEAD").toString().trim();
 const branch = execSync("git rev-parse --abbrev-ref HEAD").toString().trim();
 
 const PARTS = [
-  { id: "A", title: "Product overview, setup, and live demonstrations", files: ["docs/final-delivery/part-a-product.md"], ids: "F-01..F-12 completion, setup, Cloud SQL persistence template, @2x demos + PENDING v1.0.0 items" },
-  { id: "B", title: "Engineering process, PR chains, and team contributions", files: ["docs/final-delivery/part-b-process.md"], ids: "3-sprint history, F-03 (#4->#26) & F-06 (#119/#143) chains, contributions, AI-use statement" },
-  { id: "C", title: "Final requirements and verification traceability", files: ["docs/final-delivery/part-c-traceability.md"], ids: "Open baseline FR/BR/NFR, F-09..F-12 AC (51 AC), NFR-01..09 template, post-S1 API access checks" },
-  { id: "D", title: "Quality assurance, UAT closure, and Definition of Done", files: ["docs/final-delivery/part-d-qa-dod.md"], ids: "Final suite (PENDING v1.0.0), EN-009_P3 Lab 6 closure (9/9 PASS), Final UAT plan, debt, DoD" },
-  { id: "E", title: "Final demonstration video plan and script (<= 4 min)", files: ["docs/final-delivery/part-e-video.md"], ids: "YouTube link placeholder, <= 4:00 two-presenter in-person script, pre-recording checklist" },
-  { id: "App 1", title: "Living SRS, feature inventory, and System-Level SDS", files: ["docs/srs.md", "docs/features.md", "docs/system-sds.md"], ids: "FR-01..FR-18, BR-01..BR-27, NFR-01..NFR-09, DEC-01..DEC-11, F-01..F-12, SDS v3" },
-  { id: "App 2", title: "Updated full traceability matrix (all requirements and 173 AC)", files: ["docs/traceability.md"], ids: "Requirements, NFRs, and 173-AC verification status table" },
+  { id: "A", title: "Final working product", files: [`${OUT_DIR}/part-a-product.md`], ids: "Completion table F-01..F-12 + C-1, program demonstrations: persistence, rule rejection, access restrictions" },
+  { id: "B", title: "Engineering process and team evidence", files: [`${OUT_DIR}/part-b-process.md`], ids: "Release/history table, two Issue/PR chains (Sprint 1, Sprint 3), TDD, contributions, AI-use declaration" },
+  { id: "C", title: "Final requirements and verification traceability", files: [`${OUT_DIR}/part-c-traceability.md`], ids: "FR/BR/NFR → AC/target → test → result on v1.0.0; NFR measurements; approved changes" },
+  { id: "D", title: "Final QA and Product Definition of Done", files: [`${OUT_DIR}/part-d-qa-dod.md`], ids: "Build/test/CI on v1.0.0, test excerpts, independent UAT re-test (EN-009_P3), defects, debt, setup, DoD" },
+  { id: "E", title: "Demonstration video", files: [`${OUT_DIR}/part-e-video.md`], ids: "YouTube link, assessed release, timestamp index" },
+  { id: "App 1", title: "Final SRS, feature inventory and System-Level SDS", files: ["docs/srs.md", "docs/features.md", "docs/system-sds.md"], ids: "FR-01..FR-18, BR-01..BR-27, NFR-01..NFR-09, DEC, F-01..F-12, SDS" },
+  { id: "App 2", title: "Traceability matrix", files: ["docs/traceability.md"], ids: "Requirements and per-AC matrix" },
   {
     id: "App 3",
-    title: "Sprint 1–3 engineering contracts and Definition of Done",
+    title: "Feature contracts (AC, STS) and Definition of Done",
     files: [
       "docs/sprint_1/sprints/sprint-1/F-01-auth.md",
       "docs/sprint_1/sprints/sprint-1/F-02-menu.md",
@@ -41,8 +41,11 @@ const PARTS = [
       "docs/sprint_2/sprints/F-12-hardening.md",
       "docs/sprint_1/sprints/sprint-1/definition-of-done.md",
     ],
-    ids: "Complete F-01..F-12 contracts, AC, test specifications, and shared Definition of Done",
+    ids: "F-01..F-12 contracts, AC, test specs, shared Definition of Done",
   },
+  { id: "App 4", title: "Independent UAT re-test pack", files: [`${OUT_DIR}/uat-retest-cases.md`, `${OUT_DIR}/uat-handoff.md`], ids: "RT-00..RT-10, result sheet, acceptance decision, handoff" },
+  { id: "App 5", title: "UI specification", files: ["docs/sprint_2/ui/ui-spec.md"], ids: "Screens, states, errors" },
+  { id: "App 6", title: "Sprint 3 release notes", files: ["docs/sprint_3/release-notes.md"], ids: "v0.4.0-sprint3, regression counts, live checks" },
 ];
 
 const CSS = `
@@ -160,7 +163,7 @@ for (let i = 0; i < 4; i++) {
   frontPages = measured;
 }
 
-const footer = `<div style="font-size:7px;width:100%;text-align:center;color:#6e5e4f">Food-order · Final Project Delivery (Draft) · commit ${commit} · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>`;
+const footer = `<div style="font-size:7px;width:100%;text-align:center;color:#6e5e4f">Food-order · Final Delivery · commit ${commit} · page <span class="pageNumber"></span> of <span class="totalPages"></span></div>`;
 const pdf = await printPdf(front(starts) + sections.map((s) => `<section>${s.html}</section>`).join(""), {
   path: OUT_PDF,
   displayHeaderFooter: true,

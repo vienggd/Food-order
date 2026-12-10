@@ -35,7 +35,7 @@ Releases: `v0.1.0-sprint1`, `v0.2.0-sprint2`, `v0.3.0-rc1` (Lab 7), `v0.4.0-spri
 | System-level design (data, API, access, deployment) | [`docs/system-sds.md`](docs/system-sds.md) |
 | Requirement → test traceability | [`docs/traceability.md`](docs/traceability.md) |
 | Feature contracts (AC, STS) | `docs/sprint_1/`, `docs/sprint_2/`, `docs/sprint_3/` |
-| UI screens and states | [`docs/sprint_1/ui/ui-spec.md`](docs/sprint_1/ui/ui-spec.md) |
+| UI screens and states | [`docs/sprint_2/ui/ui-spec.md`](docs/sprint_2/ui/ui-spec.md) (Sprint 1 copy: `docs/sprint_1/ui/`) |
 | Final delivery report parts, UAT re-test | [`docs/final-delivery/`](docs/final-delivery/) |
 | Labs 5–7 | `docs/labs/` |
 | Team workflow rules | [`CLAUDE.md`](CLAUDE.md) |
