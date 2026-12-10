@@ -14,10 +14,10 @@ Every fact here comes from `gh` or `git` (IDs, dates, SHAs), checked on 10 Dec 2
 | Lab 6 documents | `lab6` -> `main` | [#217](https://github.com/vienggd/Food-order/pull/217) | 2026-11-27 17:25 | `3fe4d28` | UAT accepted |
 | Release candidate | tag `v0.3.0-rc1` | Lab 7 docs [#231](https://github.com/vienggd/Food-order/pull/231)..[#235](https://github.com/vienggd/Food-order/pull/235) | 2026-11-28 | `92dae6e` | deploy run `46132458828` success |
 | Sprint 3 release | `sprint3` -> `main`, tag `v0.4.0-sprint3` | [#245](https://github.com/vienggd/Food-order/pull/245) (vieng author, ninja approved, CI `test-and-docker` success) | 2026-11-28 13:49 | `17211cf` | F-10, F-12, F-09 E2E, NFR-09; deploy run `46151557649` success, revision `food-order-00019-gpq` |
-| Final staging | `final` (from `main` `17211cf`) | [#250](https://github.com/vienggd/Food-order/pull/250), [#252](https://github.com/vienggd/Food-order/pull/252), [#254](https://github.com/vienggd/Food-order/pull/254), [#256](https://github.com/vienggd/Food-order/pull/256) and this Part A/B/C PR | 2026-12 | `final` tip `49b0295` when written | documents only, no code change |
+| Final staging | `final` (from `main` `17211cf`) | [#250](https://github.com/vienggd/Food-order/pull/250), [#252](https://github.com/vienggd/Food-order/pull/252), [#254](https://github.com/vienggd/Food-order/pull/254), [#256](https://github.com/vienggd/Food-order/pull/256), [#258](https://github.com/vienggd/Food-order/pull/258) and this Part A/B/C PR | 2026-12 | `final` tip `559b225` when written | documents only, no code change |
 | Final release | `final` -> `main`, tag `v1.0.0` | **PENDING `v1.0.0`** | **PENDING `v1.0.0`** | **PENDING `v1.0.0`** | vieng opens the release PR on 11 Dec |
 
-Merge rule used throughout: normal merge commits, never squash; the author never approves their own PR; protected `main` needs a PR and 1 approval. Of 131 merged PRs, 129 have an approval from the other student. The 2 without one are #13 and #15 (both by vieng, 5 Nov, before the review rule was in place).
+Merge rule used throughout: normal merge commits, never squash; the author never approves their own PR; protected `main` needs a PR and 1 approval. Of 132 merged PRs, 130 have an approval from the other student. The 2 without one are #13 and #15 (both by vieng, 5 Nov, before the review rule was in place).
 
 ## B2. Issue/PR chain 1 — Sprint 1, F-03 Place order
 
@@ -58,15 +58,15 @@ Why this chain: it shows the whole loop, including a review that found a real se
 
 ## B4. Contributions
 
-Counts from `gh pr list --state merged` (131 PRs) and `gh issue list --state all`, 10 Dec 2026.
+Counts from `gh pr list --state merged` (132 PRs) and `gh issue list --state all`, 10 Dec 2026.
 
 | Measure | ninja (Dechayut Panyawutvorakul, `NinjoMUDA`) | vieng (Garunyapas Danpitakkul, `vienggd`) |
 |---|---|---|
-| Merged PRs written | 49 | 82 |
+| Merged PRs written | 49 | 83 |
 | ... into `sprint-1` / `sprint2` / `sprint3` | 12 / 12 / 4 | 14 / 13 / 5 |
 | ... into `lab-5` / `lab6` / `lab7` | 2 / 11 / 8 | 7 / 11 / 7 |
-| ... into `main` (releases) / `final` | 0 / 0 (this PR is open) | 21 / 4 |
-| Merged PRs approved (as reviewer) | 80 (of vieng's 82) | 49 (all of ninja's 49) |
+| ... into `main` (releases) / `final` | 0 / 0 (this PR is open) | 21 / 5 |
+| Merged PRs approved (as reviewer) | 81 (of vieng's 83) | 49 (all of ninja's 49) |
 | Reviews with "changes requested" (on merged PRs) | 7 | 6 |
 | Issues opened | 40 | 69 |
 
@@ -78,7 +78,7 @@ Issues from the other team (EN-009_P3, Lab 6 UAT): `songt888` 7, `stickkersz` 6.
 | Sprint 2 | F-06 cancel/reject (#102, #120, #144), F-07 fulfilment (#144), F-09/F-11 contracts (#118) and code (#147, #151, #158) | F-05 menu management (#95, #113), F-08 payment (#115, #136, #154), F-10/F-12 contracts (#106), living docs, release PR #210 |
 | Sprint 3 | F-09 picker E2E (#226), NFR-09 axe + keyboard and UAT fixes #130/#131/#133 (#227), flaky locator fix (#239), traceability and features v4 (#237), review that found the F-12 race (#223) | F-10 sales summary (#221), F-12 rate limit (#223), SRS/SDS and release notes (#241, #244, #247), release PR #245 |
 | Lab 5 / 6 / 7 | Lab 6 Part B (UAT of the partner app); Lab 7 C-1 contract and code (#103, #112), metrics, live checks L1–L8 (#229) | Lab 5 cloud, CI and deploy; Lab 6 test plan, triage and fixes; Lab 7 readiness and report |
-| Final delivery | Parts A (completion table), B, C (this PR) | README (#252), UAT re-test pack (#250), Parts D and E (#254), PDF script (#256), release `v1.0.0` (**PENDING `v1.0.0`**) |
+| Final delivery | Parts A (completion table), B, C (this PR) | README (#252), UAT re-test pack (#250), Parts D and E (#254), PDF script (#256), cover (#258), release `v1.0.0` (**PENDING `v1.0.0`**) |
 | Review | reviews vieng's PRs with a "What I checked" comment | same for ninja's PRs |
 
 ## B5. AI-use declaration (short)
