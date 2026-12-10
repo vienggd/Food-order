@@ -1,63 +1,117 @@
-# Final Delivery Part D — Quality assurance, UAT closure, and Definition of Done (draft)
+# Final Delivery Part D — Quality assurance, UAT, defects and Definition of Done
 
-Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Author: **vieng** (`vienggd`), Issue **#196**. Rubric: `project_final_delivery_v1.pdf` (local copy `docs/final_project_delivery.pdf`) §3.4 (20 pts).
+Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Rubric: `project_final_delivery_v1.pdf` §3.4 (20 pts).
 
-> **Important rule (`project_final_delivery_v1.pdf` §3.4 & §4):** Final Delivery test and UAT results **must be executed on the final tagged release commit `v1.0.0` on `main`**. Prior Sprint 1, Lab 6, Lab 7, and Deliverable 2 runs are recorded below for traceability only; all final-commit result cells remain **PENDING `v1.0.0`** until `v1.0.0` is tagged and tested end-to-end.
+> **Rule (§2, §3.4):** final results must come from the final version. Every cell marked **PENDING `v1.0.0`** is filled from runs on the exact `v1.0.0` commit on `main` after it is deployed. Earlier runs are kept only to show history; they are never used as the final result.
 
-## D.1 Final release automated verification summary (`v1.0.0`)
+Assessed version: tag **`v1.0.0`**, commit `________`, Cloud Run revision `________`, live URL https://food-order-d4jdyxqbca-as.a.run.app.
 
-| Check / Level | Command | Deliverable 2 checkpoint (`sprint2`, 27 Nov) | Final `v1.0.0` commit (`main`) result |
+## D.1 Final build, tests and CI on `v1.0.0`
+
+| Check | Command | Last checkpoint: `sprint3` `0ec0cf7` (28 Nov) | Final `v1.0.0` |
 |---|---|---|---|
-| TypeScript & Vite production build | `npm run build` | Exit `0` (verified on `sprint2`) | **PENDING `v1.0.0`** |
-| Server API & integration suite | `cd server; npx vitest run` | `177 passed, 0 failed` (`15` files, real Postgres) | **PENDING `v1.0.0`** |
-| Client unit tests | `cd client; npx vitest run` | `8 passed, 0 failed` (`4` files) | **PENDING `v1.0.0`** |
-| Playwright E2E (`phone` + `desktop`) | `npx playwright test` | `67 passed, 7 skipped, 0 failed` (zero feature tests skipped) | **PENDING `v1.0.0`** |
-| Axe accessibility & keyboard suite (`NFR-09`) | `npx playwright test e2e/a11y.spec.ts` | Not implemented yet (planned `30 Nov`) | **PENDING `v1.0.0`** |
-| GitHub Actions CI & Deploy workflow | `ci-docker.yml` + `deploy.yml` | `main` Lab 6 deploy `45890211288` (`39bda5e`) success | **PENDING `v1.0.0`** |
-| Live smoke + Cloud SQL persistence | `deploy/smoke_test.py` + pre/post redeploy order read-back | **PENDING `v1.0.0`** | **PENDING `v1.0.0`** |
+| Production build | `npm run build` | OK | **PENDING `v1.0.0`** |
+| Server API + integration tests (real Postgres) | `cd server; npx vitest run` | 17 files, 201 passed, 0 failed | **PENDING `v1.0.0`** |
+| Client unit tests | `cd client; npx vitest run` | 4 files, 9 passed, 0 failed | **PENDING `v1.0.0`** |
+| Playwright E2E, phone + desktop, incl. axe | `npx playwright test` | 96 passed, 8 skipped, 0 failed, 0 flaky | **PENDING `v1.0.0`** |
+| CI on the release PR | `ci-docker.yml` job `test-and-docker` | PR #245 green | **PENDING `v1.0.0`** |
+| Deploy to Cloud Run + smoke test | `deploy.yml` → `deploy/release.sh` → `deploy/smoke_test.py` | run `46151557649` on `17211cf`, revision `food-order-00019-gpq`, success | **PENDING `v1.0.0`** |
 
-## D.2 Lab 6 partner UAT closure (`EN-009_P3` vs `Food-order`)
+**Skipped tests (8, by design, not hidden failures):** single-viewport tests that only make sense on one screen size — TEST-L6-122, 124, 125, 126, 132 run on desktop only; TEST-L6-123, 129 and TEST-A11Y-06 run on phone only. Each runs and passes in its own viewport. No required test is disabled and no assertion was weakened.
 
-Cross-team UAT ran with **EN-009_P3** (`Kirakit Kingkaew`, `Nattakit Prasertsak`) against our Lab 5/Lab 6 release:
+**Test excerpts in the PDF** (one rule, one access check), taken from the `v1.0.0` run:
+- Rule: BR-15 "no pickup before payment" — `server/tests/payments.test.ts` (`F-08 BR-15 PICKED_UP requires PAID`): advance READY → PICKED_UP on an UNPAID order returns 409 `INVALID_STATE` and the order stays READY.
+- Access: NFR-02 — `server/tests/orders.test.ts` TEST-F03-14 (another customer's order and a missing id give the same 404, no order data) and `server/tests/operator.test.ts` TEST-F04-09 (customers get 403 and anonymous users 401 on operator endpoints; order unchanged).
 
-- **Est testing EN-009_P3 (`songt888/event-registration-system`):** `UAT-01..06` and re-tests (`#141–#148`, `#151–#155`, `UAT-04` step 9 post-deploy persistence) **all PASS (`13/13` findings verified on partner repo `songt888` tag `v0.1.3-lab6` / commit `502d2a6` / Cloud Run revision `s47a6b53b-00006-7bv`)**. Team Est posted official **`Accepted`** in [`songt888/event-registration-system#126`](https://github.com/songt888/event-registration-system/issues/126#issuecomment-7202511583).
-- **EN-009_P3 testing Food-order (`Food-order` `#121–#133`):** All **9 accepted Lab 6 defects (`#121, #122, #123, #124, #125, #126, #128, #129, #132`)** were fixed, deployed to `main` (`163fdb7` -> `39bda5e`, live Cloud Run revision `food-order-00009-jd9`), **re-tested PASS** by Kirakit (ending with `#132` PASS on `39bda5e` at `2026-11-27 03:32 UTC+7`), and **closed to Board 4 `Done`**.
-- **3 partner enhancement requests (`#130, #131, #133`)** were formally accepted by EN-009_P3 as Sprint 3 `F-12` (`NFR-09`) backlog deferrals and sit in Board 4 **`Backlog`**:
-  - `#130` — UAT finding: opening Cart on phone does not move keyboard focus into the cart (`exploratory, UAT-01`).
-  - `#131` — UAT finding: Sign in field errors are not linked to their fields or announced (`exploratory, UAT-05`).
-  - `#133` — UAT finding: Sign in email error stays after the email is corrected (`exploratory, UAT-05`).
-- **Final Lab 6 sign-off artifact:** Awaits Nattakit's signed `Accepted` block on `EN-009_P3#129` to close `#101`.
+## D.2 Lab 6 UAT with EN-009_P3 (closed)
 
-## D.3 Final UAT re-test plan on `v1.0.0`
+- **EN-009_P3 tested our app** (Lab 5 version `b71cdb2`, 25 Nov): 12 findings, #121–#133. Triage with contract reasons: `docs/labs/lab-06/triage.md`.
+  - **9 defects** (#121, #122, #123, #124, #125, #126, #128, #129, #132): tests first (RED `cd56600` / `d1bf95c`), fixed in PRs #138 and #174, deployed (`163fdb7` → `39bda5e`, revision `food-order-00009-jd9`), **re-tested PASS by EN-009_P3** (last one #132 on `39bda5e`, 27 Nov), closed.
+  - **3 enhancements** (#130 cart focus, #131 sign-in errors announced, #133 email error cleared): agreed with EN-009_P3 as Sprint 3 work, built in PR #227 (NFR-09), **re-tested PASS** live on `v0.4.0-sprint3` (`17211cf`, 28 Nov), closed.
+  - EN-009_P3 signed **Accepted** for our release `39bda5e` (`songt888/event-registration-system#129`).
+- **We tested EN-009_P3's app:** 13/13 findings verified after their fixes; we signed **Accepted** (`songt888/event-registration-system#126`).
 
-Per `project_final_delivery_v1.pdf` §3.4, Est will re-execute the Lab 6 UAT pack (`docs/labs/lab-06/uat-cases.md`, `UAT-01..06`) **plus new Sprint 2/3 & Lab 7 cases** directly on `https://food-order-d4jdyxqbca-as.a.run.app` (`v1.0.0`):
+## D.3 Final independent re-test on `v1.0.0`
 
-| Case ID | Scope | Executor (planned) | Result (`v1.0.0`) |
-|---|---|---|---|
-| `UAT-01`..`06` | Auth, menu/order create, role/ownership isolation, persistence across reload/session | **vieng** & **ninja** | **PENDING `v1.0.0`** |
-| `UAT-S2-01` | Operator menu price edit + sold-out toggle + customer `F-08` Simulated Payment + `F-07` Advance to `PICKED_UP` (`BR-15`) | **vieng** & **ninja** | **PENDING `v1.0.0`** |
-| `UAT-S2-02` | Customer cancel / operator reject on `PAID` order -> automatic `REFUNDED` (`BR-16`) | **vieng** & **ninja** | **PENDING `v1.0.0`** |
-| `UAT-S3-01` | `F-09` pickup slot booking + cut-off (`BR-23`) + capacity (`BR-24`) + `F-11` filter/search + `F-10` sales total (`BR-17..19`) + `F-12` login `429` (`NFR-08`) + Lab 7 `15-item` cap | **vieng** & **ninja** | **PENDING `v1.0.0`** |
-| `UAT-PERSIST` | Pre-redeploy paid order placed -> redeploy `v1.0.0` revision -> order & sales total preserved in Cloud SQL | **vieng** & **ninja** | **PENDING `v1.0.0`** |
+Testers: **EN-009_P3** (Kirakit Kingkaew, Nattakit Prasertsak). They did not build this app, so this is independent acceptance (§3.4). Cases and handoff: [`uat-retest-cases.md`](uat-retest-cases.md), [`uat-handoff.md`](uat-handoff.md). The cases reuse the Lab 6 journeys (UAT-01..06) and add every journey changed after Lab 6.
 
-## D.4 Open defect debt & known limitations register
+| Case | What | Lab 6 case reused | Tester | Version | Result |
+|---|---|---|---|---|---|
+| RT-00 | Version check, sales baseline | — | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-01 | Order → accept → prepare → ready → pickup blocked until paid → pay → picked up | UAT-01 | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-02 | Pay then cancel → refund; no cancel after accept | — (F-06, F-08) | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-03 | Reject paid order, reason 3–200 chars → refund | — (F-06, F-08) | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-04 | 10 per item, 15 per order (Lab 7 C-1), sold-out item | UAT-02 | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-05 | Pickup slot, closed slots | — (F-09) | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-06 | Filter my orders, operator search | — (F-11) | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-07 | Sales counts only paid + picked up | — (F-10) | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-08 | 403 wrong role, 404 other customer, 401 no session (UI + API) | UAT-03 | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-09 | Login lock after 5 failures (429) | UAT-05 | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-10 | Orders and payment states after log out / log in | UAT-04 | | `v1.0.0` | **PENDING `v1.0.0`** |
 
-| Item / ID | Severity | Source | Current state (`27 Nov`) | Planned disposition before `v1.0.0` |
-|---|---|---|---|---|
-| `F-10` Sales summary missing code | Major (unbuilt Sprint 3 scope) | Deliverable 2 Part D | Specified (`PR #106`); scheduled `29–30 Nov` (**vieng**) | Implement RED -> GREEN -> E2E before Sprint 3 freeze |
-| `F-12` Login rate limit + NFR-09 A11y | Major (unbuilt Sprint 3 scope) | Deliverable 2 Part D | Specified (`PR #106`); rate limit (**vieng**), axe/keyboard (**ninja**) scheduled `30 Nov` | Implement + verify `0` serious/critical axe issues before freeze |
-| `F-09` Picker E2E (`TEST-F09-15..17`) | Minor | Deliverable 2 Part C/D | API tests `14/14` pass; E2E spec missing; scheduled `29 Nov` (**ninja**) | Add fixed-clock Playwright picker tests |
-| Desktop Queue S8 design diff | Cosmetic / Docs | Deliverable 2 Part C §4 | App ships 7-col semantic table; `ui-spec.md` S8 sketched cards | Decide with `ninja` on `29 Nov` & sync S8 spec |
-| Issue `#157` branch dev-link missing | Process note | Deliverable 2 Part D §6 | `PR #158` linked & merged, branch created pre-issue | Keep recorded transparently; all new issues use `gh issue develop` |
-| `#130, #131, #133` EN-009_P3 requests | Enhancement (Backlog) | Lab 6 UAT | Deferred cleanly to Sprint 3 Backlog with partner agreement | Review during Sprint 3 (`29–30 Nov`); document Won't-Fix vs Fixed |
+Acceptance decision by EN-009_P3: **PENDING `v1.0.0`**. Any finding becomes an Issue, is triaged, and a fixed defect is re-tested by EN-009_P3 on the fixed version.
 
-## D.5 Final Definition of Done checklist (`definition-of-done.md` + Final Delivery)
+**Our own post-deployment checks** (developer checks, listed separately because they are not independent acceptance):
 
-| DoD Criterion | Verification requirement at `v1.0.0` | Status |
+| Check | How | Result |
 |---|---|---|
-| All `F-01`..`F-12` contracts & Lab 7 `C-1` implemented on `main` | Merged into `main`, tagged `v1.0.0`, CI green | **PENDING `v1.0.0`** |
-| Full automated suite passes on exact `v1.0.0` commit (`0` failed, `0` weakened assertions) | `npm run build`, server Vitest, client Vitest, Playwright E2E + axe clean | **PENDING `v1.0.0`** |
-| Every FR/BR/NFR in `docs/traceability.md` & Part C verified on `v1.0.0` | Per-AC & NFR tables regenerated directly from `v1.0.0` run output | **PENDING `v1.0.0`** |
-| Zero secrets / `SEED_PASSWORD` / tokens in repo, docs, or PDFs | `git grep` & review clean on `v1.0.0` | Verified on `sprint2` (`27 Nov`); re-verify **PENDING `v1.0.0`** |
-| Live Cloud Run deployment healthy + Cloud SQL persistence proven across redeploy | `/api/ready = ok`, pre/post-redeploy order read-back | **PENDING `v1.0.0`** |
-| Final Deliverable PDF & `<= 4 min` two-presenter YouTube video verified | PDF page/link audit clean; unlisted YouTube URL opens cleanly | **PENDING `v1.0.0`** |
+| Health | `GET /api/ready` → `{"status":"ready","db":"connected"}` | **PENDING `v1.0.0`** |
+| Data survives redeploy (UAT-PERSIST) | place and pay an order, staff picks it up → note order and sales total → re-run the Deploy demo workflow for the same commit (new revision) → read the order and the sales total back | **PENDING `v1.0.0`** |
+| NFR-08 live | 5 wrong logins for a throwaway email → 6th gets 429 with `Retry-After` | **PENDING `v1.0.0`** |
+| NFR-02 live | anonymous 401, customer on operator API 403, other customer's order 404 | **PENDING `v1.0.0`** |
+
+## D.4 Defect register
+
+| ID | Found by / when | Severity | Affected behaviour | Fix (PR / commit) | Re-test | Status |
+|---|---|---|---|---|---|---|
+| #121 | EN-009_P3, Lab 6 | as triaged in `triage.md` | malformed order ids (`0x2`, `2e0`) accepted | #138 `c576273` | EN-009_P3 PASS on `163fdb7` | Closed |
+| #122 | EN-009_P3, Lab 6 | as triaged | access warning stays after logout | #138 `c576273` | EN-009_P3 PASS on `163fdb7` | Closed |
+| #123 | EN-009_P3, Lab 6 | as triaged | phone cart bar covers last menu item | #138 `c576273` | EN-009_P3 PASS on `163fdb7` | Closed |
+| #124 | EN-009_P3, Lab 6 | as triaged | "Order #N placed!" stays after reload | #138 `c576273` | EN-009_P3 PASS on `163fdb7` | Closed |
+| #125 | EN-009_P3, Lab 6 | as triaged | list and detail status out of sync | #138 `c576273` | EN-009_P3 PASS on `163fdb7` | Closed |
+| #126 | EN-009_P3, Lab 6 | as triaged | some invalid sign-ins show a generic error | #138 `c576273` | EN-009_P3 PASS on `163fdb7` | Closed |
+| #128 | EN-009_P3, Lab 6 | as triaged | Cart tab counts items, not lines | #138 `c576273` | EN-009_P3 PASS on `163fdb7` | Closed |
+| #129 | EN-009_P3, Lab 6 | as triaged | phone top bar without café brand | #138 `c576273` | EN-009_P3 PASS on `163fdb7` | Closed |
+| #132 | EN-009_P3, Lab 6 | as triaged | queue column labels hidden from assistive tech | #138, #174 `b5bddb9` | EN-009_P3 PASS on `39bda5e` | Closed |
+| F-12 race | ninja, review of PR #223 (Sprint 3) | major | 20 parallel wrong logins all got 401 (limit bypassed) | contract v1.1 AC-12.9, RED then fix in #223 | TEST-12.9 + live check (5×401, 15×429) on `17211cf` | Closed |
+| TEST-A11Y-03 | regression on `a6c9645` (Sprint 3) | minor (test only) | test locator matched two headings | #239 `2dd7f21` | 0 failed on `0ec0cf7` | Closed |
+| Final re-test findings | EN-009_P3, 12 Dec | — | — | — | — | **PENDING `v1.0.0`** |
+
+**Open critical or major defects:** none known at the time of writing; confirmed again after the `v1.0.0` re-test. **Blockers:** none known.
+
+## D.5 Known limitations and technical debt
+
+Only real design or code compromises are listed here. No required feature is unfinished.
+
+| Item | Impact | Next action |
+|---|---|---|
+| Item availability is read without a row lock when an order is placed (`server/src/orders/routes.ts`, `shortcut:` note) | an item marked sold out in the same millisecond as an order can still be ordered once | lock the item rows (`SELECT … FOR SHARE`) inside the order transaction, with a concurrency test |
+| Runtime image keeps dev packages (`Dockerfile`, `ponytail:` note) because the migration job needs the Prisma CLI | bigger image, slower cold start | split a small migration image, or prune to production + `prisma` |
+| Pickup slot picker is a plain select list (`SlotPicker.tsx`) | works and passes axe, but slots are less easy to scan on a phone | a slot grid if users ask for it |
+| Payment is simulated by design (no real money, no card fields) | cannot take real payments | a payment provider would need its own contract, security review and tests |
+| Login rate limit counts per email only (BR-21, by decision) | one attacker can lock out a known email for 15 minutes | add a per-IP limit or CAPTCHA if abuse is seen |
+| 8 single-viewport E2E tests skip in the other viewport | none; each runs in its own viewport | keep; documented in D.1 |
+| Process: Issues #157 and #240 have no branch link in the Development sidebar (branches created before the issue) | traceability by PR link only | kept visible; every newer issue uses `gh issue develop` |
+
+## D.6 Reproducible setup (summary; full steps in `README.md`)
+
+- **Needs:** Node 24, Docker Desktop.
+- **Config:** copy `server/.env.example` to `server/.env`. Names: `DATABASE_URL`, `TEST_DATABASE_URL`, `SEED_PASSWORD`, optional `SMOKE_PASSWORD`, `PORT`, `NODE_ENV`, `CLIENT_DIST`. No values in Git.
+- **Run:** `npm ci` → `npm run db:up` → `npm run db:migrate` → `npm run db:seed` → `npm run dev`. Whole app in Docker: `docker compose --profile app up --build -d`.
+- **Test:** `npm run build`, `npm test`, `npx playwright install chromium`, `npm run test:e2e`.
+- **Deploy:** push to `main` → `deploy.yml` (CI → image by commit SHA → migration job → Cloud Run update → smoke test). First setup `deploy/deploy.sh`; rollback by re-running the workflow with an earlier `image_tag`.
+- **Data:** Cloud SQL (PostgreSQL 16); safe test accounts are synthetic and their password is sent privately, never in Git or the PDF.
+
+## D.7 Product Definition of Done review
+
+| DoD item | Evidence at `v1.0.0` | Status |
+|---|---|---|
+| All F-01..F-12 and Lab 7 C-1 built and merged to `main` | Part A completion table; release PR into `main`; tag `v1.0.0` | **PENDING `v1.0.0`** |
+| Full automated suite passes on the exact commit, no disabled required tests | D.1 | **PENDING `v1.0.0`** |
+| Every FR, BR and important NFR verified | Part C matrix from the `v1.0.0` run | **PENDING `v1.0.0`** |
+| Every change reviewed by the partner and integrated through a staging branch | Part B chains; PR history | Done (all PRs reviewed and merged by the other student) |
+| Independent acceptance | D.3 (EN-009_P3 on `v1.0.0`) | **PENDING `v1.0.0`** |
+| Deployed through the pipeline; data survives redeploy | D.1 deploy run, D.3 UAT-PERSIST | **PENDING `v1.0.0`** |
+| Documents current (SRS, SDS, contracts, README) | Part C appendices; README | **PENDING `v1.0.0`** |
+| No secrets in Git, docs or PDF | `git grep` on `v1.0.0` + PDF review | **PENDING `v1.0.0`** |
+| Known defects, limitations and debt listed | D.4, D.5 | Done |
