@@ -92,6 +92,7 @@ Only real design or code compromises are listed here. No required feature is unf
 | Pickup slot picker is a plain select list (`SlotPicker.tsx`) | works and passes axe, but slots are less easy to scan on a phone | a slot grid if users ask for it |
 | Payment is simulated by design (no real money, no card fields) | cannot take real payments | a payment provider would need its own contract, security review and tests |
 | Login rate limit counts per email only (BR-21, by decision) | one attacker can lock out a known email for 15 minutes | add a per-IP limit or CAPTCHA if abuse is seen |
+| **NFR-09 accessibility: verification INCOMPLETE** (not debt: a required check not fully done) | axe finds no critical or serious issue on 8 screens and keyboard checks pass for dialogs, cart and login (TEST-A11Y-01..08, PASS on `v1.0.0`), but there was no full keyboard-only walk of every journey and no manual screen-reader pass, so NFR-09 ("works by keyboard only") is not fully shown | do a keyboard-only walk of all journeys and one screen-reader pass (NVDA), record the results against NFR-09 |
 | 8 single-viewport E2E tests skip in the other viewport | none; each runs in its own viewport | keep; documented in D.1 |
 | Process: Issues #157 and #240 have no branch link in the Development sidebar (branches created before the issue) | traceability by PR link only | kept visible; every newer issue uses `gh issue develop` |
 
