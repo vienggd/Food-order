@@ -2,7 +2,7 @@
 
 Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Author: **ninja** (`NinjoMUDA`), Issue **#259**. Rubric: `project_final_delivery_v1.pdf` (local copy `docs/final_project_delivery.pdf`) §3.1 (35 pts).
 
-> **State of this part (10 Dec 2026).** Every feature F-01..F-12 is built, tested and released on `main`. The last release is `v0.4.0-sprint3` (`17211cf`, PR #245, 28 Nov). The code on the staging branch `final` is the same as `17211cf` (only documents changed since). Results that can only exist after the final release are marked **PENDING `v1.0.0`**: the final test run, the redeploy check, the new live screenshots and the video.
+> **State of this part (11 Dec 2026).** Every feature F-01..F-12 is built, tested and released. The final release is tag **`v1.0.0`** on `main` `ab63b62` (release PR #261, Deploy demo run `48589835132`, Cloud Run revision `food-order-00020-8ss`). Its product code is the same as `v0.4.0-sprint3` (`17211cf`); only documents changed. The official run on `ab63b62` passed: build OK, server 201, client 9, Playwright 96 passed, 8 skipped, 0 failed (`evidence/final-run-v1.0.0.txt`). Still marked **PENDING** (planned 11 Dec, both students together): the redeploy persistence check, the non-empty sales demo, the new live screenshots and the video.
 
 ## A.1 Final product summary and scope completion (`F-01`..`F-12`)
 
@@ -53,7 +53,7 @@ Total: 174 AC in F-01..F-12, all with a passing automated test. Lab 6 defect fix
 | `v0.2.0-sprint2` | `df6db99` | 27 Nov 2026 | F-05..F-08, F-09 server + picker, F-11 |
 | `v0.3.0-rc1` | `92dae6e` | 28 Nov 2026 | Lab 7 C-1 (15 items) and Lab 7 documents |
 | `v0.4.0-sprint3` | `17211cf` | 28 Nov 2026 | F-10, F-12, F-09 E2E, NFR-09 |
-| `v1.0.0` | **PENDING `v1.0.0`** | 11 Dec 2026 (planned) | final delivery release from `final` |
+| `v1.0.0` | `ab63b62` | 10 Dec 2026 | final delivery release from `final` (PR #261); revision `food-order-00020-8ss` |
 
 ## A.2 Local reproduction & environment configuration
 
@@ -77,9 +77,9 @@ Production runs at **`https://food-order-d4jdyxqbca-as.a.run.app`** (`asia-south
 
 | Step | Evidence to collect on `v1.0.0` release | Status |
 |---|---|---|
-| 1. Pre-redeploy record | Place & pay an order on live `https://food-order-d4jdyxqbca-as.a.run.app` before the final redeploy; capture Order ID, total, and `PAID` status screenshot | **PENDING `v1.0.0`** |
-| 2. Redeploy new Cloud Run revision | Trigger final release merge (`v1.0.0`) or revision rollout; record new Cloud Run revision name and `/api/ready` (`database: connected`) output | **PENDING `v1.0.0`** |
-| 3. Post-redeploy read-back | Reload the live app, open **My orders** and **Operator queue** / **Sales summary**, confirm the exact pre-redeploy order & payment record persists identically | **PENDING `v1.0.0`** |
+| 1. Pre-redeploy record | Place & pay an order on live `https://food-order-d4jdyxqbca-as.a.run.app` before the final redeploy; capture Order ID, total, and `PAID` status screenshot | **PENDING** (11 Dec) |
+| 2. Redeploy new Cloud Run revision | Trigger final release merge (`v1.0.0`) or revision rollout; record new Cloud Run revision name and `/api/ready` (`database: connected`) output | **PENDING** (11 Dec) |
+| 3. Post-redeploy read-back | Reload the live app, open **My orders** and **Operator queue** / **Sales summary**, confirm the exact pre-redeploy order & payment record persists identically | **PENDING** (11 Dec) |
 
 ## A.4 End-to-end demonstrations (current implemented flows + pending Sprint 3 screens)
 
@@ -120,7 +120,7 @@ Customer `alice` attempting to open `/operator/menu` in the UI is redirected to 
 
 | Demo item | Contract & verification target | Status |
 |---|---|---|
-| `F-10` Sales Summary (`/operator/sales`) | Daily order count + `PAID & PICKED_UP` revenue total (Asia/Bangkok) + Top 3 items (`AC-10.1..10.9`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S5, S6 PASS (empty state, no order was both PAID and PICKED_UP). Final demo with a paid + picked-up order: **PENDING `v1.0.0`** |
-| `F-12` Login Rate Limit (`POST /api/auth/login`) | 6th consecutive failed login for one email returns `429 RATE_LIMITED` + lockout banner (`BR-20`, `BR-21`, `NFR-08`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S3 PASS (tries 1–5 → 401, 6–7 → 429, `Retry-After: 900`), S4 PASS (20 parallel → 5 × 401, 15 × 429). Final demo: **PENDING `v1.0.0`** |
-| Lab 7 `C-1` Max 15 Items on Live URL | Live Cloud Run UI & `400 VALIDATION_ERROR` rejection at 16 total items | Live checks L1–L8 PASS on `v0.3.0-rc1` (PR #229). Final demo: **PENDING `v1.0.0`** |
-| Live `v1.0.0` Cloud Run E2E Walkthrough | Updated screenshots on `https://food-order-d4jdyxqbca-as.a.run.app` replacing staging screenshots above | **PENDING `v1.0.0`** |
+| `F-10` Sales Summary (`/operator/sales`) | Daily order count + `PAID & PICKED_UP` revenue total (Asia/Bangkok) + Top 3 items (`AC-10.1..10.9`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S5, S6 PASS (empty state, no order was both PAID and PICKED_UP). Final demo with a paid + picked-up order: **PENDING** (11 Dec, needs a hand login) |
+| `F-12` Login Rate Limit (`POST /api/auth/login`) | 6th consecutive failed login for one email returns `429 RATE_LIMITED` + lockout banner (`BR-20`, `BR-21`, `NFR-08`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S3 PASS (tries 1–5 → 401, 6–7 → 429, `Retry-After: 900`), S4 PASS (20 parallel → 5 × 401, 15 × 429). Live on `v1.0.0` (`food-order-00020-8ss`, 10 Dec): tries 1–5 → 401, 6–7 → 429, `Retry-After: 900` — **PASS** (`evidence/live-checks-v1.0.0.txt`). Video demo: **PENDING** (11 Dec) |
+| Lab 7 `C-1` Max 15 Items on Live URL | Live Cloud Run UI & `400 VALIDATION_ERROR` rejection at 16 total items | Live checks L1–L8 PASS on `v0.3.0-rc1` (PR #229); same code in `v1.0.0`. Video demo: **PENDING** (11 Dec); EN-009_P3 re-test RT-04 |
+| Live `v1.0.0` Cloud Run E2E Walkthrough | Updated screenshots on `https://food-order-d4jdyxqbca-as.a.run.app` replacing staging screenshots above | **PENDING** (11 Dec, with the video) |
