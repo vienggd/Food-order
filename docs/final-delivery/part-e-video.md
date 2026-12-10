@@ -1,29 +1,52 @@
-# Final Delivery Part E — Final demonstration video plan and script (draft)
+# Final Delivery Part E — Demonstration video
 
-Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Author: **vieng** (`vienggd`), Issue **#196**. Rubric: `project_final_delivery_v1.pdf` (local copy `docs/final_project_delivery.pdf`) §3.5 (10 pts).
+Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Rubric: `project_final_delivery_v1.pdf` §3.5 (10 pts, **maximum 4 minutes**).
 
-## E.1 Delivery details (`project_final_delivery_v1.pdf` §3.5 compliance)
+## E.1 Video details
 
-| Field | Value / Requirement |
+| Field | Value |
 |---|---|
-| Video status | **PENDING RECORDING** (recorded after `v1.0.0` release on `main` and Sprint 3 `F-10` / `F-12` completion) |
-| YouTube URL (Unlisted or Public) | **`[PENDING — insert viewable YouTube link before final submission]`** |
-| Hard maximum duration | **`<= 4:00`** (resolved against `project_final_delivery_v1.pdf` §3.5 explicit limit of **4 minutes maximum**, `docs/PLAN.md` updated via `PR #191`). Planned script target: **`3:50`** (10 s safety margin). |
-| Presenters on camera | **Both `vieng` (Garunyapas Danpitakkul) and `ninja` (Dechayut Panyawutvorakul) in person on the same shared screen / camera** (explicitly NOT a recorded Zoom/video call, per handout §3.5). |
-| Environment shown | Live public Cloud Run app (`https://food-order-d4jdyxqbca-as.a.run.app`, running `v1.0.0`) + GitHub PR/Actions proof + terminal/Cloud Run revision check. |
+| Title | `CPE334 Sec131 Est — Campus Café Pre-order — Final demo v1.0.0` |
+| YouTube link (Unlisted, anyone with the link can view) | **PENDING** — added after upload |
+| Length | **PENDING** (target 3:45, never over 4:00) |
+| Assessed release | tag `v1.0.0`, commit `________`, Cloud Run revision `________` |
+| Presenters | vieng (Garunyapas Danpitakkul, 67070503404) and ninja (Dechayut Panyawutvorakul, 67070503414), **sitting together** in one room, one screen recording + one camera. Not a video call. |
+| Shown | the live app https://food-order-d4jdyxqbca-as.a.run.app running `v1.0.0`; no slides except the 5-second title |
 
-## E.2 Scene-by-scene timed script (`3:50` total)
+## E.2 Script (target 3:45)
 
-| Time window | Speaker | On-screen / Demo Action | Spoken Narration Points (concise & verifiable) |
+Before recording: three browser windows ready (Alice, Bob, Staff), all logged out; a fourth private window for the API checks. Note today's sales total first.
+
+| Time | Who talks | On screen | What we say (short) |
 |---|---|---|---|
-| **0:00 – 0:30** `(30 s)` | **vieng** (with **ninja** in frame) | Title overlay -> Live URL `https://food-order-d4jdyxqbca-as.a.run.app` login screen (`food-order` revision `v1.0.0`) | Introduce Group **Est** (Sec 131: Garunyapas / `vieng` & Dechayut / `ninja`) and **Campus Café Pre-order** on live Cloud Run + Cloud SQL. Show seeded synthetic roles (`CUSTOMER` & `OPERATOR`), strict `15-item` cap (`Lab 7 C-1`), and explain what failed-login rate limiting (`F-12`) + role guards prevent. |
-| **0:30 – 1:25** `(55 s)` | **ninja** | Sign in as `alice@cafe.test` -> Menu + Cart (`Croissant` disabled as sold out, add `Latte ×2` + `Thai Milk Tea ×1`) -> Select pickup slot (`F-09`) -> Submit -> Pay `(simulated)` (`F-08`) | Show sold-out protection (`BR-03`), price-at-order snapshot (`BR-05`), F-09 15-minute slot cut-off & capacity cap (`BR-22..24`), and server-computed total (`BR-04`). Pay order (`Simulated`, zero card inputs, `PAID` badge) and test URL filter `?status=READY` (`F-11`). |
-| **1:25 – 2:20** `(55 s)` | **vieng** | Sign in as `staff@cafe.test` -> Operator Queue (`7-column` semantic table, `#132` fix) -> Search `q=alice` -> Advance paid order (`ACCEPTED -> PREPARING -> READY -> PICKED_UP`) -> Open `Menu items` (`F-05`) & `Sales summary` (`F-10`) | Demonstrate single-step progression (`BR-13`), disabled **Mark picked up** on unpaid READY order (`BR-15`), `F-05` duplicate-name rejection (`BR-08`), reject + automatic simulated refund (`BR-16`), and `F-10` Bangkok daily revenue & top-3 items (`PAID + PICKED_UP` only, `BR-17..19`). |
-| **2:20 – 3:10** `(50 s)` | **ninja** & **vieng** | (1) `alice` tries `/operator/menu` -> redirected with access warning (`403` in API); (2) Terminal/browser check of `429` login lockout (`F-12`); (3) Show GitHub `v1.0.0` CI run + Cloud Run revision showing pre-redeploy paid order still present after redeploy | Prove server-enforced access control (`FR-04`, `401/403/404`), automated verification on commit `v1.0.0` (Vitest + Playwright + axe), and durable Cloud SQL storage across Cloud Run redeployments. |
-| **3:10 – 3:50** `(40 s)` | **vieng** -> **ninja** | Split slide / GitHub Board 4 & PR graph (`main` merge commits) | Summarize 3-sprint contract-first & TDD engineering process, Lab 6 cross-team UAT fixes (`EN-009_P3`, `9/9` closed), honest remaining Backlog deferrals (`#130/#131/#133`), and close cleanly under `4:00`. |
+| 0:00–0:20 | vieng, then ninja | Title card (5 s) → both faces → GitHub release page `v1.0.0` → live URL `/api/ready` | "We are Est, section 131: vieng and ninja. Campus Café Pre-order: students order ahead and pay, café staff prepare and hand over. This is the live app on Google Cloud, version v1.0.0, commit ____." |
+| 0:20–1:05 | ninja | Alice: menu (Croissant **Sold out**) → Latte ×2, Americano ×1 → pickup slot (show "— Closed" slots) → **Place order** → "Order #N placed!", ฿185.00, Unpaid | "Customer journey from Sprint 1 and 3. Sold-out items cannot be added. Slots closing in less than 15 minutes are closed. The server calculates the total from database prices." |
+| 1:05–1:45 | vieng | Staff: queue → search `#N` → **Accept** → **Start preparing** → **Mark ready** → **Mark picked up** is disabled: "Waiting for payment. The customer pays in the app." | "Staff side, Sprint 2. One step at a time. **Business rule BR-15:** an unpaid order cannot be picked up — the button is blocked, and the server also refuses it with 409." |
+| 1:45–2:10 | ninja | Alice: order #N → **Pay ฿185.00 (simulated)** → Paid. Staff: **Mark picked up** → PICKED_UP. Alice reloads → "Picked up. Enjoy!" | "Simulated payment — no real money. Now the café can hand it over." |
+| 2:10–2:35 | vieng | Staff: **Sales** → today's total went up by ฿185.00, top 3 items | "Sprint 3 sales summary. Only orders that are paid **and** picked up count, in Bangkok days." |
+| 2:35–3:05 | ninja | **Rejected cases:** (1) Alice adds 15 items → "Limit reached: an order can have at most 15 items in total." (2) Alice window opens `/api/operator/sales` → `FORBIDDEN` 403. (3) Bob opens Alice's order → "Order not found." (4) made-up email, 6th wrong login → "Too many failed logins. Try again in 15 minutes." | "Lab 7 change C-1: 15 items per order. Access is checked on the server: wrong role 403, someone else's order 404. Sprint 3 login lock: 429 after 5 failures." |
+| 3:05–3:25 | vieng | Alice logs out, logs in again → My orders → #N still PICKED_UP, Paid, ฿185.00 | "Saved data: after logging out and in, the order comes back from Cloud SQL. We also checked it survives a redeploy (report Part D)." |
+| 3:25–3:45 | ninja, then vieng | Both faces; GitHub Actions run for `v1.0.0` green | "All 12 features are done and released. The final tests pass on v1.0.0 and team EN-009_P3 re-tested it independently. Known limits: payment is simulated, and the rate limit is per email. Thank you." |
 
-## E.3 Pre-recording checklist (`12 Dec`)
+## E.3 Timestamp index (for the PDF; filled after upload)
 
-1. Confirm live URL serves tagged `v1.0.0` (`GET /api/ready` healthy) and reset synthetic demo orders cleanly so queue screenshots match script cues.
-2. Meet together in person (`vieng` + `ninja`), frame webcam + screen cleanly, verify audio levels with a 10 s test clip.
-3. Keep raw timer strictly `< 3:55` (never exceeding `4:00`), upload to YouTube as **Unlisted** (or Public), test in incognito browser, paste final URL into `cover.md` and Section `E.1`, and re-export Final Delivery PDF.
+| Time | Segment | Feature / rule IDs |
+|---|---|---|
+| 0:00 | Introduction, team, version `v1.0.0` | — |
+| 0:20 | Customer: menu, pickup slot, place order | F-02, F-03, F-09; BR-03, BR-04, BR-23 |
+| 1:05 | Staff: accept → prepare → ready; pickup blocked while unpaid | F-04, F-07; BR-13, **BR-15** |
+| 1:45 | Simulated payment, picked up | F-08; BR-14 |
+| 2:10 | Sales summary | F-10; BR-17, BR-18, BR-19 |
+| 2:35 | Rejected cases: 15-item limit, 403, 404, 429 | C-1 (BR-01), FR-04, NFR-02, NFR-08 |
+| 3:05 | Persisted order after log out / log in | NFR-04, FR-07, FR-08 |
+| 3:25 | Closing, completion, limitations | — |
+
+*(Exact times are corrected after recording.)*
+
+## E.4 Recording checklist (12 Dec, together)
+
+1. Live app serves `v1.0.0` (`/api/ready` OK). No password visible on screen at any time: type passwords with the screen hidden, or log in before recording a segment.
+2. Both students in frame at the start and the end; both speak in the demo.
+3. Do a 10-second test for sound. Record; check the length is **under 4:00**.
+4. Upload to YouTube as **Unlisted**; open the link in a private window that is not logged in to check that anyone with the link can watch.
+5. Put the link, length and real timestamps into E.1 and E.3, then rebuild the PDF.

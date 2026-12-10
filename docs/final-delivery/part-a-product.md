@@ -1,20 +1,59 @@
-# Final Delivery Part A — Product overview, setup, and live demonstrations (draft)
+# Final Delivery Part A — Product overview, setup, and live demonstrations
 
-Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Author: **vieng** (`vienggd`), Issue **#196**. Rubric: `project_final_delivery_v1.pdf` (local copy `docs/final_project_delivery.pdf`) §3.1 (35 pts).
+Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Author: **ninja** (`NinjoMUDA`), Issue **#259**. Rubric: `project_final_delivery_v1.pdf` (local copy `docs/final_project_delivery.pdf`) §3.1 (35 pts).
 
-> **Draft boundary notice:** All final-release `v1.0.0` verification, Cloud Run revision checks after Sprint 3 deploy, and unbuilt `F-10` / `F-12` UI demonstrations are explicitly marked **PENDING `v1.0.0`**. Implemented Sprint 1 (`main` `39bda5e`) and Sprint 2 + implemented Sprint 3 (`F-09` server/picker, `F-11` search/filter on `sprint2`) are backed by real observed test runs and unedited Chromium `@2x` screenshots.
+> **State of this part (10 Dec 2026).** Every feature F-01..F-12 is built, tested and released on `main`. The last release is `v0.4.0-sprint3` (`17211cf`, PR #245, 28 Nov). The code on the staging branch `final` is the same as `17211cf` (only documents changed since). Results that can only exist after the final release are marked **PENDING `v1.0.0`**: the final test run, the redeploy check, the new live screenshots and the video.
 
 ## A.1 Final product summary and scope completion (`F-01`..`F-12`)
 
 **Campus Café Pre-order** eliminates queue bottlenecks at a single campus café: students and staff sign in (`CUSTOMER`), browse live menu availability, assemble an itemized cart (`1–20` unique items, `1–10` per line, capped at `15` total items after Lab 7 `C-1`), select ASAP or a 15-minute Bangkok pickup window (`08:00–16:45`, 15-minute cut-off, capacity 10), pay (simulated), and track status changes (`PLACED -> ACCEPTED -> PREPARING -> READY -> PICKED_UP`), while café staff (`OPERATOR`) manage menu prices/availability, accept or reject orders (triggering automatic simulated refunds on paid orders), filter/search any of the 7 statuses, and track sales summaries.
 
-| Sprint | Feature | Implementation state at draft (`sprint2` `__COMMIT__`) | Live `main` release state |
+### Feature completion table
+
+How to read it: "Built in" lists the pull requests that added the contract and the code (all merged with a merge commit after the other student's review). "Tests" lists the test IDs and files; every ID was checked with `git grep` on `final`. "Result" is from the run on `sprint3` `a6c9645` (traceability v4) and the final Sprint 3 run on `0ec0cf7` (build OK, server 201, client 9, Playwright 96 passed / 8 skipped / 0 failed). Both commits have the same product code as the release `17211cf`.
+
+| Feature | Sprint | Status | Released in | Built in (PRs) | Tests (IDs → files) | AC passing |
+|---|---|---|---|---|---|---|
+| F-01 Login, logout, who am I | 1 | Done | `v0.1.0-sprint1` (`12c1052`) | #22 code, #25 E2E | TEST-F01-01..11 → `auth.test.ts`; -12..14 → `auth.spec.ts` | 14/14 |
+| F-02 Browse menu | 1 | Done | `v0.1.0-sprint1` (`12c1052`) | #23 | TEST-F02-01..06 → `menu.test.ts`; -07 → `money.test.ts`; -08, -09 → `menu.spec.ts` | 7/7 |
+| F-03 Place order, my orders, detail | 1 | Done | `v0.1.0-sprint1` (`12c1052`) | #26 code, #27 E2E, #39 fixes, #48 tab order | TEST-F03-01..16, -21, -22 → `orders.test.ts`; -17, -18, -23 → `cart.test.ts`; -19, -20, -24 → `orders.spec.ts` | 13/13 |
+| F-04 Operator queue + accept | 1 | Done | `v0.1.0-sprint1` (`12c1052`) | #24 code, #25 E2E | TEST-F04-01..09, -14 → `operator.test.ts`; -10 → `transitions.test.ts`; -11..13 → `queue.spec.ts` | 13/13 |
+| Lab 7 C-1: at most 15 items per order (BR-01) | Lab 7 | Done | `main` `704a66b` (PR #216), in tag `v0.3.0-rc1` | #103 contract, #112 code | TEST-L7-1..3 → `orders.test.ts`; -4 → `cart.test.ts`; -5 → `orders.spec.ts` | 4/4 (AC-L7-01..04) |
+| F-05 Menu management | 2 | Done | `v0.2.0-sprint2` (`df6db99`) | #95 contract, #113 code | TEST-5.1..5.14 → `menu-management.test.ts`; -5.15..5.17 → `menu-admin.spec.ts` | 17/17 |
+| F-06 Cancel / reject with reason | 2 | Done | `v0.2.0-sprint2` (`df6db99`) | #102 contract, #120 server, #144 UI + E2E | TEST-F06-01..16 → `cancel-reject.test.ts`; -17..21 → `cancel-reject.spec.ts` | 21/21 |
+| F-07 Fulfilment | 2 | Done | `v0.2.0-sprint2` (`df6db99`) | #102 contract, #144 code | TEST-F07-01..15 → `fulfilment.test.ts`; -16..19 → `fulfilment.spec.ts` | 19/19 |
+| F-08 Simulated payment | 2 | Done | `v0.2.0-sprint2` (`df6db99`) | #95 contract, #115 pay, #136 BR-16 refund, #154 BR-15 | TEST-8.1..8.15 → `payments.test.ts`; -8.16..8.18 → `payment.spec.ts` | 18/18 |
+| F-09 Pickup slots + cut-off | 3 | Done | server + picker `v0.2.0-sprint2`; E2E `v0.4.0-sprint3` | #118 contract, #147 code, #226 E2E | TEST-F09-01..14 → `pickup-slots.test.ts`; -15..17 → `pickup-slots.spec.ts` | 17/17 |
+| F-10 Sales summary | 3 | Done | `v0.4.0-sprint3` (`17211cf`) | #106 contract, #221 code | TEST-10.1..10.8 → `sales.test.ts`; -10.9 → `sales.spec.ts` | 9/9 |
+| F-11 Search / filter | 3 | Done | `v0.2.0-sprint2` (`df6db99`) | #118 contract, #151 filter, #158 search | TEST-F11-01..06 → `order-filter.test.ts`; -07..15 → `order-search.test.ts`; -16 → `order-filter.spec.ts`; -17 → `order-search.spec.ts` | 17/17 |
+| F-12 Login rate limit | 3 | Done | `v0.4.0-sprint3` (`17211cf`) | #106 contract (v1.1 in #223), #223 code | TEST-12.1..12.7, -12.9 → `login-rate-limit.test.ts`; -12.8 → `login-rate-limit.spec.ts` | 9/9 |
+
+Total: 174 AC in F-01..F-12, all with a passing automated test. Lab 6 defect fixes (#138, #174) are covered by TEST-L6-121 (`orders.test.ts`, `operator.test.ts`) and TEST-L6-122..126, -128, -129, -132 (`e2e/lab6-fixes.spec.ts`).
+
+### Non-functional requirements
+
+| NFR | Status | Evidence (tests or check) |
+|---|---|---|
+| NFR-01 passwords and sessions | Done | TEST-F01-01, -08, -09, -11; `seed.test.ts` (bcrypt) |
+| NFR-02 server is the authority | Done | TEST-F01-04, -06; TEST-F03-10, -14; `app.test.ts` (no stack trace) |
+| NFR-03 one error format | Done | every API test asserts `error.code`; `app.test.ts`; TEST-10.6, TEST-12.2 for the new error paths |
+| NFR-04 data integrity | Done | TEST-F03-03..10 (nothing saved on reject), TEST-F04-07 (20 parallel accepts), TEST-12.9 (20 parallel logins) |
+| NFR-05 automated tests, tests first | Done | 174/174 AC with a passing test; RED/GREEN files in `docs/sprint_1/evidence/tdd/`, `docs/sprint_2/evidence/tdd/` |
+| NFR-06 states on phone and desktop | Done | every Playwright test runs on phone (375 px) and desktop (1280 px) |
+| NFR-07 deployable, no secrets | Done (manual check) | one Docker image on Cloud Run; `git grep` for the seed password finds nothing |
+| NFR-08 login rate limit | Done | TEST-12.1..12.9; live check S3, S4 on `17211cf` (5 × 401 then 429) |
+| NFR-09 accessibility | Partly done | TEST-A11Y-01..08 in `e2e/a11y.spec.ts` (#227, #239): axe finds no critical or serious issue on 8 screens; keyboard checks for dialogs, cart and login. Not done: a full keyboard-only walk of every journey and a manual screen-reader pass |
+
+### Release history on `main`
+
+| Tag | Commit | Date | What it added |
 |---|---|---|---|
-| **Sprint 1** | `F-01` Auth & role guards, `F-02` Menu, `F-03` Place Order & My Orders, `F-04` Operator Queue & Accept | Complete + `9/9` Lab 6 fixes verified | Released (`v0.1.0-sprint1` -> Lab 6 `39bda5e`, `food-order-00009-jd9`) |
-| **Lab 7** | `C-1` Order item total limit (`max 15 items`, `BR` extension on `F-03`) | Complete on `lab7` (`66f2628`: server 78, client 7, E2E 26) | `PENDING` merge of `lab7` / `sprint2` -> `main` |
-| **Sprint 2** | `F-05` Menu Admin, `F-06` Cancel & Reject, `F-07` Fulfilment, `F-08` Payment, `BR-15` & `BR-16` | Complete & verified on `sprint2` | `PENDING` `v0.2.0-sprint2` / `v1.0.0` |
-| **Sprint 3** | `F-09` Pickup Slots + Cut-off (`FR-16`), `F-11` Search & Filter (`FR-18`) | Implemented on `sprint2` (`F-09` E2E picker tests `TEST-F09-15..17` pending) | `PENDING` `v1.0.0` |
-| **Sprint 3** | `F-10` Sales Summary (`FR-17`), `F-12` Login Rate Limit (`NFR-08`) & A11y (`NFR-09`) | Specified in `docs/sprint_2/sprints/F-10..F-12.md`; code scheduled `29–30 Nov` | `PENDING` `v1.0.0` |
+| `v0.1.0-sprint1` | `12c1052` | 21 Nov 2026 | F-01..F-04 |
+| (Lab 6 releases) | `163fdb7`, `39bda5e` | 26 Nov 2026 | 9 Sprint 1 defect fixes from the Lab 6 UAT |
+| `v0.2.0-sprint2` | `df6db99` | 27 Nov 2026 | F-05..F-08, F-09 server + picker, F-11 |
+| `v0.3.0-rc1` | `92dae6e` | 28 Nov 2026 | Lab 7 C-1 (15 items) and Lab 7 documents |
+| `v0.4.0-sprint3` | `17211cf` | 28 Nov 2026 | F-10, F-12, F-09 E2E, NFR-09 |
+| `v1.0.0` | **PENDING `v1.0.0`** | 11 Dec 2026 (planned) | final delivery release from `final` |
 
 ## A.2 Local reproduction & environment configuration
 
@@ -41,8 +80,6 @@ Production runs at **`https://food-order-d4jdyxqbca-as.a.run.app`** (`asia-south
 | 1. Pre-redeploy record | Place & pay an order on live `https://food-order-d4jdyxqbca-as.a.run.app` before the final redeploy; capture Order ID, total, and `PAID` status screenshot | **PENDING `v1.0.0`** |
 | 2. Redeploy new Cloud Run revision | Trigger final release merge (`v1.0.0`) or revision rollout; record new Cloud Run revision name and `/api/ready` (`database: connected`) output | **PENDING `v1.0.0`** |
 | 3. Post-redeploy read-back | Reload the live app, open **My orders** and **Operator queue** / **Sales summary**, confirm the exact pre-redeploy order & payment record persists identically | **PENDING `v1.0.0`** |
-
-*(Prior precedent from Lab 6: EN-009_P3 / Vieng already confirmed durable persistence on live Cloud SQL across revision rollouts during Lab 6 `UAT-04` step 9.)*
 
 ## A.4 End-to-end demonstrations (current implemented flows + pending Sprint 3 screens)
 
@@ -81,9 +118,9 @@ Customer `alice` attempting to open `/operator/menu` in the UI is redirected to 
 
 ### Demo 5 — Final Sprint 3 Features on Live `v1.0.0` (`F-10` Sales Summary, `F-12` Rate Limit & A11y, Lab 7 `15-item` Cap Live Check)
 
-| Pending Demo Item | Contract & Verification Target | Status |
+| Demo item | Contract & verification target | Status |
 |---|---|---|
-| `F-10` Sales Summary (`/operator/sales`) | Daily order count + `PAID & PICKED_UP` revenue total (Asia/Bangkok) + Top 3 items (`AC-10.1..10.9`) | **PENDING `v1.0.0`** |
-| `F-12` Login Rate Limit (`POST /api/auth/login`) | 6th consecutive failed login for one email returns `429 RATE_LIMITED` + lockout banner (`BR-20`, `BR-21`, `NFR-08`) | **PENDING `v1.0.0`** |
-| Lab 7 `C-1` Max 15 Items on Live URL | Live Cloud Run UI & `400 VALIDATION_ERROR` rejection at 16 total items | **PENDING `v1.0.0`** |
+| `F-10` Sales Summary (`/operator/sales`) | Daily order count + `PAID & PICKED_UP` revenue total (Asia/Bangkok) + Top 3 items (`AC-10.1..10.9`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S5, S6 PASS (empty state, no order was both PAID and PICKED_UP). Final demo with a paid + picked-up order: **PENDING `v1.0.0`** |
+| `F-12` Login Rate Limit (`POST /api/auth/login`) | 6th consecutive failed login for one email returns `429 RATE_LIMITED` + lockout banner (`BR-20`, `BR-21`, `NFR-08`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S3 PASS (tries 1–5 → 401, 6–7 → 429, `Retry-After: 900`), S4 PASS (20 parallel → 5 × 401, 15 × 429). Final demo: **PENDING `v1.0.0`** |
+| Lab 7 `C-1` Max 15 Items on Live URL | Live Cloud Run UI & `400 VALIDATION_ERROR` rejection at 16 total items | Live checks L1–L8 PASS on `v0.3.0-rc1` (PR #229). Final demo: **PENDING `v1.0.0`** |
 | Live `v1.0.0` Cloud Run E2E Walkthrough | Updated screenshots on `https://food-order-d4jdyxqbca-as.a.run.app` replacing staging screenshots above | **PENDING `v1.0.0`** |
