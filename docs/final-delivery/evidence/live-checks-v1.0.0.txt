@@ -1,0 +1,28 @@
+Live checks on v1.0.0 (ab63b62, revision food-order-00020-8ss), 2026-12-10 23:23 SEAST, no login used
+-- GET /api/ready
+{"status":"ready","db":"connected"}  HTTP 200
+-- GET /api/auth/me (no session)
+{"error":{"code":"UNAUTHENTICATED","message":"Not logged in.","details":null}}  HTTP 401
+-- GET /api/orders (no session)
+{"error":{"code":"UNAUTHENTICATED","message":"Not logged in.","details":null}}  HTTP 401
+-- GET /api/orders/1 (no session)
+{"error":{"code":"UNAUTHENTICATED","message":"Not logged in.","details":null}}  HTTP 401
+-- GET /api/operator/orders (no session)
+{"error":{"code":"UNAUTHENTICATED","message":"Not logged in.","details":null}}  HTTP 401
+-- GET /api/operator/sales (no session)
+{"error":{"code":"UNAUTHENTICATED","message":"Not logged in.","details":null}}  HTTP 401
+-- GET /api/slots (no session)
+{"error":{"code":"UNAUTHENTICATED","message":"Not logged in.","details":null}}  HTTP 401
+-- GET /api/menu (no session)
+{"error":{"code":"UNAUTHENTICATED","message":"Not logged in.","details":null}}  HTTP 401
+-- NFR-08: 7 wrong logins for a throwaway email
+email: final-check-232330@cafe.test
+try 1: HTTP 401  {"error":{"code":"UNAUTHENTICATED","message":"Incorrect email or password.","details":null}}
+try 2: HTTP 401  {"error":{"code":"UNAUTHENTICATED","message":"Incorrect email or password.","details":null}}
+try 3: HTTP 401  {"error":{"code":"UNAUTHENTICATED","message":"Incorrect email or password.","details":null}}
+try 4: HTTP 401  {"error":{"code":"UNAUTHENTICATED","message":"Incorrect email or password.","details":null}}
+try 5: HTTP 401  {"error":{"code":"UNAUTHENTICATED","message":"Incorrect email or password.","details":null}}
+try 6: HTTP 429 retry-after: 900 {"error":{"code":"RATE_LIMITED","message":"Too many failed logins. Try again in 15 minutes.","details":{"retryAfterSeconds":900}}}
+try 7: HTTP 429 retry-after: 899 {"error":{"code":"RATE_LIMITED","message":"Too many failed logins. Try again in 15 minutes.","details":{"retryAfterSeconds":899}}}
+-- price in request is refused even before login? POST /api/orders no session
+{"error":{"code":"UNAUTHENTICATED","message":"Not logged in.","details":null}}  HTTP 401
