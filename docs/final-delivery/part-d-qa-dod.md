@@ -4,18 +4,20 @@ Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**.
 
 > **Rule (§2, §3.4):** final results must come from the final version. Every cell marked **PENDING `v1.0.0`** is filled from runs on the exact `v1.0.0` commit on `main` after it is deployed. Earlier runs are kept only to show history; they are never used as the final result.
 
-Assessed version: tag **`v1.0.0`**, commit `________`, Cloud Run revision `________`, live URL https://food-order-d4jdyxqbca-as.a.run.app.
+Assessed version: tag **`v1.0.0`**, commit `ab63b62` (release PR #261), Cloud Run revision `food-order-00020-8ss`, live URL https://food-order-d4jdyxqbca-as.a.run.app.
 
 ## D.1 Final build, tests and CI on `v1.0.0`
 
 | Check | Command | Last checkpoint: `sprint3` `0ec0cf7` (28 Nov) | Final `v1.0.0` |
 |---|---|---|---|
-| Production build | `npm run build` | OK | **PENDING `v1.0.0`** |
-| Server API + integration tests (real Postgres) | `cd server; npx vitest run` | 17 files, 201 passed, 0 failed | **PENDING `v1.0.0`** |
-| Client unit tests | `cd client; npx vitest run` | 4 files, 9 passed, 0 failed | **PENDING `v1.0.0`** |
-| Playwright E2E, phone + desktop, incl. axe | `npx playwright test` | 96 passed, 8 skipped, 0 failed, 0 flaky | **PENDING `v1.0.0`** |
-| CI on the release PR | `ci-docker.yml` job `test-and-docker` | PR #245 green | **PENDING `v1.0.0`** |
-| Deploy to Cloud Run + smoke test | `deploy.yml` → `deploy/release.sh` → `deploy/smoke_test.py` | run `46151557649` on `17211cf`, revision `food-order-00019-gpq`, success | **PENDING `v1.0.0`** |
+| Production build | `npm run build` | OK | **OK** (exit 0), `ab63b62` |
+| Server API + integration tests (real Postgres) | `cd server; npx vitest run` | 17 files, 201 passed, 0 failed | **PASS: 17 files, 201 passed, 0 failed**, `ab63b62` |
+| Client unit tests | `cd client; npx vitest run` | 4 files, 9 passed, 0 failed | **PASS: 4 files, 9 passed, 0 failed**, `ab63b62` |
+| Playwright E2E, phone + desktop, incl. axe | `npx playwright test` | 96 passed, 8 skipped, 0 failed, 0 flaky | **PASS: 96 passed, 8 skipped, 0 failed** (3.5 min), `ab63b62` |
+| CI on the release PR | `ci-docker.yml` job `test-and-docker` | PR #245 green | **PASS**: release PR #261, run `48589153563` (`test-and-docker`, 2 m 31 s) |
+| Deploy to Cloud Run + smoke test | `deploy.yml` → `deploy/release.sh` → `deploy/smoke_test.py` | run `46151557649` on `17211cf`, revision `food-order-00019-gpq`, success | **PASS**: run `48589835132` on `ab63b62`, revision `food-order-00020-8ss`, smoke test passed |
+
+Full output: [`evidence/final-run-v1.0.0.txt`](evidence/final-run-v1.0.0.txt). Commands run exactly as in the table on the tag `v1.0.0` after a clean `npm ci`.
 
 **Skipped tests (8, by design, not hidden failures):** single-viewport tests that only make sense on one screen size — TEST-L6-122, 124, 125, 126, 132 run on desktop only; TEST-L6-123, 129 and TEST-A11Y-06 run on phone only. Each runs and passes in its own viewport. No required test is disabled and no assertion was weakened.
 
@@ -55,10 +57,10 @@ Acceptance decision by EN-009_P3: **PENDING `v1.0.0`**. Any finding becomes an I
 
 | Check | How | Result |
 |---|---|---|
-| Health | `GET /api/ready` → `{"status":"ready","db":"connected"}` | **PENDING `v1.0.0`** |
+| Health | `GET /api/ready` → `{"status":"ready","db":"connected"}` | **PASS** 10 Dec 23:23, [`evidence/live-checks-v1.0.0.txt`](evidence/live-checks-v1.0.0.txt) |
 | Data survives redeploy (UAT-PERSIST) | place and pay an order, staff picks it up → note order and sales total → re-run the Deploy demo workflow for the same commit (new revision) → read the order and the sales total back | **PENDING `v1.0.0`** |
-| NFR-08 live | 5 wrong logins for a throwaway email → 6th gets 429 with `Retry-After` | **PENDING `v1.0.0`** |
-| NFR-02 live | anonymous 401, customer on operator API 403, other customer's order 404 | **PENDING `v1.0.0`** |
+| NFR-08 live | 5 wrong logins for a throwaway email → 6th gets 429 with `Retry-After` | **PASS**: tries 1–5 → 401 "Incorrect email or password.", 6–7 → 429 `RATE_LIMITED`, `Retry-After: 900` |
+| NFR-02 live | anonymous 401, customer on operator API 403, other customer's order 404 | anonymous: **PASS** (401 `UNAUTHENTICATED` on `/api/auth/me`, `/api/orders`, `/api/orders/1`, `/api/operator/orders`, `/api/operator/sales`, `/api/slots`, `/api/menu`); 403 and 404 need a login: covered by EN-009_P3 RT-08 |
 
 ## D.4 Defect register
 
@@ -106,12 +108,12 @@ Only real design or code compromises are listed here. No required feature is unf
 
 | DoD item | Evidence at `v1.0.0` | Status |
 |---|---|---|
-| All F-01..F-12 and Lab 7 C-1 built and merged to `main` | Part A completion table; release PR into `main`; tag `v1.0.0` | **PENDING `v1.0.0`** |
-| Full automated suite passes on the exact commit, no disabled required tests | D.1 | **PENDING `v1.0.0`** |
+| All F-01..F-12 and Lab 7 C-1 built and merged to `main` | Part A completion table; release PR #261 into `main`; tag `v1.0.0` | **Done** |
+| Full automated suite passes on the exact commit, no disabled required tests | D.1, [`evidence/final-run-v1.0.0.txt`](evidence/final-run-v1.0.0.txt) | **Done** (`ab63b62`) |
 | Every FR, BR and important NFR verified | Part C matrix from the `v1.0.0` run | **PENDING `v1.0.0`** |
 | Every change reviewed by the partner and integrated through a staging branch | Part B chains; PR history | Done (all PRs reviewed and merged by the other student) |
 | Independent acceptance | D.3 (EN-009_P3 on `v1.0.0`) | **PENDING `v1.0.0`** |
-| Deployed through the pipeline; data survives redeploy | D.1 deploy run, D.3 UAT-PERSIST | **PENDING `v1.0.0`** |
+| Deployed through the pipeline; data survives redeploy | D.1 deploy run, D.3 UAT-PERSIST | Deployed: **Done** (run `48589835132`); redeploy check **PENDING** (11 Dec) |
 | Documents current (SRS, SDS, contracts, README) | Part C appendices; README | **PENDING `v1.0.0`** |
-| No secrets in Git, docs or PDF | `git grep` on `v1.0.0` + PDF review | **PENDING `v1.0.0`** |
+| No secrets in Git, docs or PDF | `git grep` on `v1.0.0` + PDF review | Git: **Done** 10 Dec — the local seed password is in 0 files of `v1.0.0`; a pattern scan (keys, tokens, private keys) finds only placeholders and variable names (`deploy/deploy.sh`). PDF review **PENDING** |
 | Known defects, limitations and debt listed | D.4, D.5 | Done |

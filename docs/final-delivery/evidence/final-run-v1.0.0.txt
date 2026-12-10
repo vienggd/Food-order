@@ -1,0 +1,375 @@
+Final regression on v1.0.0 (ab63b62), 2026-12-10 23:23 SEAST, vieng laptop, clean npm ci, test databases recreated by the suites
+
+== node v24.22.1, npm 11.19.1
+== npm ci
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+== npm run build
+dist/assets/index-C-cztMyH.css   16.08 kB │ gzip:  4.12 kB
+dist/assets/index-Bobv9U5J.js   305.58 kB │ gzip: 95.54 kB
+✓ built in 1.19s
+exit 0
+== cd server; npx vitest run
+ RUN  v3.2.7 C:/Users/User/OneDrive/Desktop/se-lab/server
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "cafe_l7_test", schema "public" at "localhost:5433"
+5 migrations found in prisma/migrations
+No pending migrations to apply.
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-01 places an order: 201 PLACED, server total, lines with copied name and price, saved 785ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-02 BR-01 boundary: quantity 1 and 10 are accepted 547ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-03 BR-01 quantity 0 is rejected with 400 and nothing saved 1009ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-03 BR-01 quantity 11 is rejected with 400 and nothing saved 1084ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-03 BR-01 quantity 1.5 is rejected with 400 and nothing saved 1137ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-03 BR-01 quantity -1 is rejected with 400 and nothing saved 1040ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-03 BR-01 quantity 2 is rejected with 400 and nothing saved 1132ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-03 BR-01 quantity null is rejected with 400 and nothing saved 1064ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-04 BR-02 empty or missing items {"items":[]}: 400, nothing saved 1411ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-04 BR-02 empty or missing items {}: 400, nothing saved 1279ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-04 BR-02 empty or missing items {"items":"Latte"}: 400, nothing saved 840ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-05 BR-02 boundary: 15 different lines are accepted (20 lines need 20 items, above the C-1 limit) 1148ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-06 BR-02 21 lines: 400, nothing saved 848ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-07 BR-02 the same item twice: 400 DUPLICATE, nothing saved 967ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-08 BR-03 a sold-out item rejects the whole order: 400 SOLD_OUT naming it, nothing saved 1011ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-09 BR-03 an unknown item: 400 NOT_FOUND reason, nothing saved 927ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-10 BR-04 client sends price on a line: 400, nothing saved 771ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-10 BR-04 client sends unitPrice on a line: 400, nothing saved 1025ms
+ ✓ tests/orders.test.ts > F-03 POST /api/orders > TEST-F03-10 BR-04 client sends total at top level: 400, nothing saved 943ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-F03-11 BR-05 order keeps name and price from order time after the menu changes 1551ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-F03-12 list shows only my orders, newest first, with item count 1156ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-F03-13 my own order detail: 200 with lines and total 1343ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-F03-14 another customer's order and a missing id both give the same 404 1447ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-F03-21 malformed id abc: 400 VALIDATION_ERROR 827ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-F03-21 malformed id 0: 400 VALIDATION_ERROR 1051ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-F03-21 malformed id -1: 400 VALIDATION_ERROR 898ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-F03-21 malformed id 1.5: 400 VALIDATION_ERROR 706ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-L6-121 rejects non-decimal/coerced id 0x1 with 400 VALIDATION_ERROR 1014ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-L6-121 rejects non-decimal/coerced id 1e0 with 400 VALIDATION_ERROR 1045ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-L6-121 rejects non-decimal/coerced id 1.0 with 400 VALIDATION_ERROR 787ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-L6-121 rejects non-decimal/coerced id +1 with 400 VALIDATION_ERROR 1147ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-L6-121 rejects non-decimal/coerced id 0b1 with 400 VALIDATION_ERROR 1298ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-L6-121 rejects non-decimal/coerced id 0o1 with 400 VALIDATION_ERROR 987ms
+ ✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-L6-121 rejects non-decimal/coerced id %201 with 400 VALIDATION_ERROR 773ms
+ ✓ tests/orders.test.ts > F-03 id range > TEST-F03-22 ids above 2147483647 give 400, not 500, and nothing is saved 1140ms
+ ✓ tests/orders.test.ts > F-03 access > TEST-F03-15 not logged in: all F-03 endpoints give 401 871ms
+ ✓ tests/orders.test.ts > F-03 access > TEST-F03-16 operator: all F-03 endpoints give 403, nothing saved 638ms
+ ✓ tests/orders.test.ts > Lab 7 C-1 BR-01b at most 15 items in total > TEST-L7-1 total 14 (10 + 4) is accepted 653ms
+ ✓ tests/orders.test.ts > Lab 7 C-1 BR-01b at most 15 items in total > TEST-L7-2 total 15 (10 + 5) is accepted 686ms
+ ✓ tests/orders.test.ts > Lab 7 C-1 BR-01b at most 15 items in total > TEST-L7-3 total 16 (10 + 6) is rejected with the C-1 message and details, nothing saved 429ms
+ ✓ tests/orders.test.ts > Lab 7 C-1 BR-01b at most 15 items in total > TEST-L7-3 total 16 (8 + 8) is rejected with the C-1 message and details, nothing saved 438ms
+ ✓ tests/orders.test.ts > Lab 7 C-1 BR-01b at most 15 items in total > TEST-L7-3 details.total is the real sum: 10 + 10 gives total 20 474ms
+ ✓ tests/orders.test.ts > Lab 7 C-1 BR-01b at most 15 items in total > TEST-L7-3 16 lines of 1 are rejected (total 16), nothing saved 446ms
+ ✓ tests/orders.test.ts > Lab 7 C-1 BR-01b at most 15 items in total > TEST-L7-3 a single line of 11 is still rejected by the per-line rule, nothing saved 415ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.1 pays a PLACED order: PAID, paidAt set, order status unchanged 616ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.2 a newly placed order is UNPAID in the response and in the list 502ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.3 pays ACCEPTED, PREPARING and READY orders 503ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.4 refuses CANCELLED, REJECTED and PICKED_UP orders with 409 541ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.5 paying twice gives 409 and keeps the first paidAt 474ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.6 ten parallel pays: exactly one 200, nine 409 516ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.7 another customer's order and a missing order both give 404 514ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.8 a bad id is 400, never 500 490ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.9 anonymous gets 401 and staff gets 403; order unchanged 489ms
+ ✓ tests/payments.test.ts > F-08 pay own order > TEST-8.10 an amount in the body is ignored 472ms
+ ✓ tests/payments.test.ts > F-08 pay own order > order JSON and the order list show the payment fields 497ms
+ ✓ tests/payments.test.ts > F-08 BR-16 refund on cancel and reject > TEST-8.11 customer cancelling a PAID order refunds it in the same step 523ms
+ ✓ tests/payments.test.ts > F-08 BR-16 refund on cancel and reject > TEST-8.12 operator rejecting a PAID order refunds it in the same step 601ms
+ ✓ tests/payments.test.ts > F-08 BR-16 refund on cancel and reject > TEST-8.13 cancelling or rejecting an UNPAID order keeps it UNPAID with refundedAt null 610ms
+ ✓ tests/payments.test.ts > F-08 BR-16 refund on cancel and reject > 409 failed cancel or reject never touches PAID paymentStatus 610ms
+ ✓ tests/payments.test.ts > F-08 BR-16 refund on cancel and reject > pay and cancel at the same time never leave a CANCELLED order PAID 759ms
+ ✓ tests/payments.test.ts > F-08 BR-15 PICKED_UP requires PAID > TEST-8.14 blocks READY -> PICKED_UP while UNPAID with 409 and leaves READY unchanged 660ms
+ ✓ tests/payments.test.ts > F-08 BR-15 PICKED_UP requires PAID > TEST-8.15 allows READY -> PICKED_UP when PAID and sets pickedUpAt 538ms
+ ✓ tests/cancel-reject.test.ts > F-06 customer cancel (BR-11) > TEST-F06-01 cancels own PLACED order and it leaves the queue 671ms
+ ✓ tests/cancel-reject.test.ts > F-06 customer cancel (BR-11) > TEST-F06-02 refuses after the café accepted it (409) 749ms
+ ✓ tests/cancel-reject.test.ts > F-06 customer cancel (BR-11) > TEST-F06-03 refuses a REJECTED or CANCELLED order (409) 651ms
+ ✓ tests/cancel-reject.test.ts > F-06 customer cancel (BR-11) > TEST-F06-04 someone else's order looks like a missing one (404) 612ms
+ ✓ tests/cancel-reject.test.ts > F-06 customer cancel (BR-11) > TEST-F06-05 unknown id is 404, bad ids are 400 714ms
+ ✓ tests/cancel-reject.test.ts > F-06 customer cancel (BR-11) > TEST-F06-06 operator gets 403, anonymous gets 401 644ms
+ ✓ tests/cancel-reject.test.ts > F-06 operator reject (BR-12) > TEST-F06-07 rejects a PLACED order with a reason and it leaves the queue 1057ms
+ ✓ tests/cancel-reject.test.ts > F-06 operator reject (BR-12) > TEST-F06-08 reason must be 3-200 characters after trimming 811ms
+ ✓ tests/cancel-reject.test.ts > F-06 operator reject (BR-12) > TEST-F06-09 saves the trimmed reason 724ms
+ ✓ tests/cancel-reject.test.ts > F-06 operator reject (BR-12) > TEST-F06-10 refuses ACCEPTED, CANCELLED and REJECTED orders (409) and keeps the old reason 763ms
+ ✓ tests/cancel-reject.test.ts > F-06 operator reject (BR-12) > TEST-F06-13 unknown id is 404, bad ids are 400 712ms
+ ✓ tests/cancel-reject.test.ts > F-06 operator reject (BR-12) > TEST-F06-14 customer gets 403, anonymous gets 401 799ms
+ ✓ tests/cancel-reject.test.ts > F-06 operator reject (BR-12) > TEST-F06-15 the customer sees the reason, others get 404 762ms
+ ✓ tests/cancel-reject.test.ts > F-06 races (BR-12, NFR-04) > TEST-F06-11 accept and reject together: one 200, one 409, DB matches the winner 924ms
+ ✓ tests/cancel-reject.test.ts > F-06 races (BR-12, NFR-04) > TEST-F06-12 accept and cancel together: one 200, one 409, DB matches the winner 846ms
+ ✓ tests/cancel-reject.test.ts > F-06 status transitions > TEST-F06-16 PLACED may also move to REJECTED and CANCELLED; nothing else changes 628ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-01 ACCEPTED -> PREPARING sets preparingAt 653ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-02 PREPARING -> READY sets readyAt 524ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-03 READY -> PICKED_UP sets pickedUpAt and the order leaves the queue 553ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-04 one order walks all three steps, each a separate 200, times set in order 515ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-05 PLACED, REJECTED and CANCELLED orders cannot move (409) 595ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-06 a PICKED_UP order cannot move again (409) 632ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-07 no skipping: wrong or invalid `from` is refused and the order stays 750ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-08 a stale second press does not move the order two steps 603ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-09 20 parallel advances of one step: exactly one 200 641ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-10 unknown id is 404, bad ids are 400 458ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-11 customer gets 403, anonymous gets 401 499ms
+ ✓ tests/fulfilment.test.ts > F-07 advance (BR-13) > TEST-F07-14 the customer sees the new step and its time 516ms
+ ✓ tests/fulfilment.test.ts > F-07 queue status list > TEST-F07-12 one call returns the four open statuses, oldest first, with customer and lines 671ms
+ ✓ tests/fulfilment.test.ts > F-07 queue status list > TEST-F07-13 status values: missing and PLACED give PLACED only; READY gives READY; junk is 400 (closed statuses are valid since F-11) 572ms
+ ✓ tests/fulfilment.test.ts > F-07 status transitions > TEST-F07-15 only the chain ACCEPTED -> PREPARING -> READY -> PICKED_UP is added; nextStep follows it 517ms
+ ✓ tests/pickup-slots.test.ts > F-09 cut-off rule (BR-23) > TEST-F09-01 an order for a later slot is accepted and keeps the slot 812ms
+ ✓ tests/pickup-slots.test.ts > F-09 cut-off rule (BR-23) > TEST-F09-02 one second before the cut-off is accepted 655ms
+ ✓ tests/pickup-slots.test.ts > F-09 cut-off rule (BR-23) > TEST-F09-03 exactly at the cut-off is refused (400) and nothing is saved 613ms
+ ✓ tests/pickup-slots.test.ts > F-09 cut-off rule (BR-23) > TEST-F09-04 after the cut-off and after the start are refused 707ms
+ ✓ tests/pickup-slots.test.ts > F-09 cut-off rule (BR-23) > TEST-F09-05 anything that is not one of today's slots is refused (400) 769ms
+ ✓ tests/pickup-slots.test.ts > F-09 cut-off rule (BR-23) > TEST-F09-06 the first slot of the day closes at 07:45:00 632ms
+ ✓ tests/pickup-slots.test.ts > F-09 cut-off rule (BR-23) > TEST-F09-07 the last slot 16:45 is accepted before its cut-off 764ms
+ ✓ tests/pickup-slots.test.ts > F-09 capacity (BR-24) > TEST-F09-08 the 11th order for a slot is refused (409) and nothing is saved 764ms
+ ✓ tests/pickup-slots.test.ts > F-09 capacity (BR-24) > TEST-F09-09 a cancelled or rejected order frees its place 695ms
+ ✓ tests/pickup-slots.test.ts > F-09 capacity (BR-24) > TEST-F09-10 20 parallel orders for the last place: exactly one 201 790ms
+ ✓ tests/pickup-slots.test.ts > F-09 capacity (BR-24) > TEST-F09-11 ASAP orders (no slot or null) are accepted and count toward no slot 778ms
+ ✓ tests/pickup-slots.test.ts > F-09 slot list > TEST-F09-12 36 slots in order: closed after the cut-off (even when full), open with remaining, full 726ms
+ ✓ tests/pickup-slots.test.ts > F-09 slot list > TEST-F09-13 operator gets 403, anonymous gets 401 590ms
+ ✓ tests/pickup-slots.test.ts > F-09 slot list > TEST-F09-14 the order detail shows the slot, ASAP shows null 788ms
+ ✓ tests/operator.test.ts > F-04 operator queue > TEST-F04-01 shows only PLACED orders, oldest first, with customer, lines and total 677ms
+ ✓ tests/operator.test.ts > F-04 operator queue > TEST-F04-02 includes every customer's orders 428ms
+ ✓ tests/operator.test.ts > F-04 operator queue > TEST-F04-03 an unsupported status filter is a 400 (PICKED_UP is closed, ACCEPTED is open since F-07) 660ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-F04-04 accepting a PLACED order saves ACCEPTED and removes it from the queue 581ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-F04-05 BR-06 accepting an ACCEPTED order is a 409 and changes nothing 501ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-F04-06 BR-06 accepting a CANCELLED order is a 409 and it stays CANCELLED 594ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-F04-07 BR-07 twenty accepts at the same time: exactly one succeeds 661ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-F04-08 missing order is 404, malformed id is 400 551ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-F04-14 an id above 2147483647 gives 400, not 500 558ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-L6-121 accept rejects non-decimal/coerced id 0x1 with 400 VALIDATION_ERROR 650ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-L6-121 accept rejects non-decimal/coerced id 1e0 with 400 VALIDATION_ERROR 580ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-L6-121 accept rejects non-decimal/coerced id 1.0 with 400 VALIDATION_ERROR 552ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-L6-121 accept rejects non-decimal/coerced id +1 with 400 VALIDATION_ERROR 606ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-L6-121 accept rejects non-decimal/coerced id 0b1 with 400 VALIDATION_ERROR 495ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-L6-121 accept rejects non-decimal/coerced id 0o1 with 400 VALIDATION_ERROR 515ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-L6-121 accept rejects non-decimal/coerced id %201 with 400 VALIDATION_ERROR 489ms
+ ✓ tests/operator.test.ts > F-04 accept > TEST-F04-09 customers get 403 and anonymous users 401 on both endpoints; order unchanged 568ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.1 lists every item including sold-out ones 745ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.2 adds an item that customers then see 666ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.3 refuses an empty, blank or 61-character name 526ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.4 accepts names of 1 and 60 characters 771ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.5 refuses a duplicate name on POST and PATCH, ignoring case 744ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.6 refuses prices 0, -1, 100001, 55.5 and a string 685ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.7 accepts prices 1 and 100000 552ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.8 a sold-out item is refused in a new order 782ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.9 putting the item back makes it orderable again 952ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.10 an old order keeps its price after a price edit (BR-05, BR-10) 978ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.11 PATCH with a bad body or id is 400, never 500 776ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.12 PATCH of a missing item is 404 702ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.13 customers get 403, anonymous gets 401, data unchanged 899ms
+ ✓ tests/menu-management.test.ts > F-05 operator menu API > TEST-5.14 seeding again keeps an operator's price edit 901ms
+ ✓ tests/sales.test.ts > F-10 sales summary > TEST-10.1 one row per day with the right count and total, newest day first 681ms
+ ✓ tests/sales.test.ts > F-10 sales summary > TEST-10.2 cancelled, rejected, unpaid, refunded and open orders are not counted 502ms
+ ✓ tests/sales.test.ts > F-10 sales summary > TEST-10.3 Bangkok day boundaries: 23:30 and 00:30 local fall on different days 501ms
+ ✓ tests/sales.test.ts > F-10 sales summary > TEST-10.4 top 3 items by quantity, ties broken by name 642ms
+ ✓ tests/sales.test.ts > F-10 sales summary > TEST-10.5 a price edit after the sale does not change past sales 596ms
+ ✓ tests/sales.test.ts > F-10 sales summary > TEST-10.6 bad dates, from after to, and a range over 92 days are 400 614ms
+ ✓ tests/sales.test.ts > F-10 sales summary > TEST-10.7 no sales in range gives 200 with empty lists 582ms
+ ✓ tests/sales.test.ts > F-10 sales summary > TEST-10.8 customers get 403 and anonymous gets 401 657ms
+ ✓ tests/sales.test.ts > F-10 sales summary > without from and to it uses the last 7 days including today 661ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-01 valid login returns the user, sets a safe cookie and stores an 8 h session 454ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-02 wrong password: 401, no cookie, no session 304ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-03 unknown email gives exactly the same answer as a wrong password 433ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-04 missing password, bad email or an extra field: 400, no session 344ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-05 email is case-insensitive 503ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-06 me returns only id, name and role 825ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-07 me without a cookie or with a made-up sid: 401 388ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-08 expired session: 401 and the row is deleted 292ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-09 logout ends the session; the old cookie stops working 377ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-10 requireRole: wrong role 403, no session 401, right role 200 850ms
+ ✓ tests/auth.test.ts > F-01 login / logout / me > TEST-F01-11 cookie is Secure only in production; always httpOnly, lax, 8 h 248ms
+ ✓ tests/order-search.test.ts > F-11 operator search (BR-26, BR-27) > TEST-F11-07 an order number matches that order exactly (12 does not match 120) 657ms
+ ✓ tests/order-search.test.ts > F-11 operator search (BR-26, BR-27) > TEST-F11-08 a leading # is ignored 486ms
+ ✓ tests/order-search.test.ts > F-11 operator search (BR-26, BR-27) > TEST-F11-09 part of a customer name matches, ignoring upper and lower case 608ms
+ ✓ tests/order-search.test.ts > F-11 operator search (BR-26, BR-27) > TEST-F11-10 q and status combine with AND 828ms
+ ✓ tests/order-search.test.ts > F-11 operator search (BR-26, BR-27) > TEST-F11-11 all 7 statuses are valid filters; junk is 400 1002ms
+ ✓ tests/order-search.test.ts > F-11 operator search (BR-26, BR-27) > TEST-F11-12 blank q and a too long q are 400; a percent sign is plain text 1171ms
+ ✓ tests/order-search.test.ts > F-11 operator search (BR-26, BR-27) > TEST-F11-13 a q of 60 characters with no match is 200 and empty 1017ms
+ ✓ tests/order-search.test.ts > F-11 operator search (BR-26, BR-27) > TEST-F11-14 at most 200 orders are returned, oldest first 1530ms
+ ✓ tests/order-search.test.ts > F-11 operator search (BR-26, BR-27) > TEST-F11-15 customer gets 403, anonymous gets 401 1596ms
+ ✓ tests/login-rate-limit.test.ts > F-12 login rate limit > TEST-12.1 four wrong passwords are 401 and the fifth attempt with the right password still works 900ms
+ ✓ tests/login-rate-limit.test.ts > F-12 login rate limit > TEST-12.2 after five wrong passwords even the right password gets 429 with Retry-After and no cookie 989ms
+ ✓ tests/login-rate-limit.test.ts > F-12 login rate limit > TEST-12.3 a locked email does not lock another email 2010ms
+ ✓ tests/login-rate-limit.test.ts > F-12 login rate limit > TEST-12.4 the lock ends 15 minutes after the fifth failure 2031ms
+ ✓ tests/login-rate-limit.test.ts > F-12 login rate limit > TEST-12.5 a successful login clears the count (BR-20) 4013ms
+ ✓ tests/login-rate-limit.test.ts > F-12 login rate limit > TEST-12.6 an unknown email is counted too, so 429 does not reveal whether an account exists 2057ms
+ ✓ tests/login-rate-limit.test.ts > F-12 login rate limit > TEST-12.9 twenty wrong logins at the same time: exactly five 401, fifteen 429, five rows saved 2102ms
+ ✓ tests/login-rate-limit.test.ts > F-12 login rate limit > TEST-12.7 email letter case does not matter (BR-21) 1662ms
+ ✓ tests/order-filter.test.ts > F-11 customer status filter (BR-25, BR-27) > TEST-F11-01 one status returns only those orders 651ms
+ ✓ tests/order-filter.test.ts > F-11 customer status filter (BR-25, BR-27) > TEST-F11-02 a list of statuses returns those orders, newest first 520ms
+ ✓ tests/order-filter.test.ts > F-11 customer status filter (BR-25, BR-27) > TEST-F11-03 no status returns all own orders (Sprint 1 behaviour) 461ms
+ ✓ tests/order-filter.test.ts > F-11 customer status filter (BR-25, BR-27) > TEST-F11-04 another customer's orders never appear, whatever the filter 703ms
+ ✓ tests/order-filter.test.ts > F-11 customer status filter (BR-25, BR-27) > TEST-F11-05 bad status values are 400 with details.field = status 979ms
+ ✓ tests/order-filter.test.ts > F-11 customer status filter (BR-25, BR-27) > TEST-F11-06 a status with no orders is 200 with an empty list 920ms
+ ✓ tests/menu.test.ts > F-02 GET /api/menu > TEST-F02-01 customer gets every item with id, name, integer price and isAvailable, ordered by id 703ms
+ ✓ tests/menu.test.ts > F-02 GET /api/menu > TEST-F02-02 sold-out item is still listed with isAvailable false 447ms
+ ✓ tests/menu.test.ts > F-02 GET /api/menu > TEST-F02-03 no session cookie: 401 UNAUTHENTICATED in the shared error shape 261ms
+ ✓ tests/menu.test.ts > F-02 GET /api/menu > TEST-F02-04 expired session: 401 UNAUTHENTICATED 472ms
+ ✓ tests/menu.test.ts > F-02 GET /api/menu > TEST-F02-05 operator: 403 FORBIDDEN 1006ms
+ ✓ tests/menu.test.ts > F-02 GET /api/menu > TEST-F02-06 empty menu: 200 with [] 801ms
+ ✓ tests/seed.test.ts > seed > AC-1.3 stops with a clear message when SEED_PASSWORD is missing 159ms
+ ✓ tests/seed.test.ts > seed > AC-1.2 creates 2 customers, 1 operator (bcrypt hash) and exactly one sold-out item; running twice adds nothing 525ms
+ ✓ tests/seed.test.ts > seed > Lab 5 #63 rerunning the seed (every deploy) keeps an operator's price and sold-out changes 673ms
+ ✓ tests/seed.test.ts > seed > Lab 5 #63 adds the smoke-test customer only when a smoke password is given 842ms
+ ✓ tests/cloud.test.ts > Lab 5 #63 readiness > GET /api/ready returns 200 { status: ready, db: connected } when the database answers 125ms
+ ✓ tests/cloud.test.ts > Lab 5 #63 readiness > GET /api/ready returns 503 { status: not_ready } when the database cannot be reached 8ms
+ ✓ tests/cloud.test.ts > Lab 5 #63 serves the built React app (one container) > serves index.html at /, static files, and index.html for app routes like /menu 49ms
+ ✓ tests/cloud.test.ts > Lab 5 #63 serves the built React app (one container) > unknown /api routes still return the JSON 404, not index.html 15ms
+stderr | tests/app.test.ts > app skeleton > AC-1.5 an unexpected error returns 500 with no stack trace
+Error: secret internal detail
+    at C:\Users\User\OneDrive\Desktop\se-lab\server\tests\app.test.ts:34:15
+    at Layer.handleRequest (C:\Users\User\OneDrive\Desktop\se-lab\node_modules\router\lib\layer.js:152:17)
+    at next (C:\Users\User\OneDrive\Desktop\se-lab\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (C:\Users\User\OneDrive\Desktop\se-lab\node_modules\router\lib\route.js:117:3)
+    at handle (C:\Users\User\OneDrive\Desktop\se-lab\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (C:\Users\User\OneDrive\Desktop\se-lab\node_modules\router\lib\layer.js:152:17)
+    at C:\Users\User\OneDrive\Desktop\se-lab\node_modules\router\index.js:295:15
+    at processParams (C:\Users\User\OneDrive\Desktop\se-lab\node_modules\router\index.js:582:12)
+    at next (C:\Users\User\OneDrive\Desktop\se-lab\node_modules\router\index.js:291:5)
+    at cookieParser (C:\Users\User\OneDrive\Desktop\se-lab\node_modules\cookie-parser\index.js:57:14)
+ ✓ tests/app.test.ts > app skeleton > AC-1.4 GET /api/health returns 200 { ok: true } 43ms
+ ✓ tests/app.test.ts > app skeleton > AC-1.5 unknown /api route returns 404 NOT_FOUND in the shared error shape 7ms
+ ✓ tests/app.test.ts > app skeleton > AC-1.5 an AppError is sent with its status, code and details 4ms
+ ✓ tests/app.test.ts > app skeleton > AC-1.5 an unexpected error returns 500 with no stack trace 16ms
+ ✓ tests/app.test.ts > app skeleton > AC-1.5 broken JSON body returns 400 VALIDATION_ERROR 47ms
+ ✓ tests/transitions.test.ts > F-04 order status transitions > TEST-F04-10 PLACED may move to ACCEPTED, REJECTED or CANCELLED (F-06 widened Sprint 1) 2ms
+ Test Files  17 passed (17)
+      Tests  201 passed (201)
+   Start at  23:24:17
+   Duration  173.44s (transform 673ms, setup 96ms, collect 12.44s, tests 147.97s, environment 3ms, prepare 2.33s)
+== cd client; npx vitest run
+ RUN  v3.2.7 C:/Users/User/OneDrive/Desktop/se-lab/client
+ ✓ src/lib/time.test.ts > formatPlacedTime > today -> HH:MM, yesterday -> Yesterday HH:MM, older -> D Mon HH:MM (ui-spec conventions) 1ms
+ ✓ src/lib/money.test.ts > formatBaht > TEST-F02-07 formats integer satang as ฿xx.xx 1ms
+ ✓ src/lib/price.test.ts > bahtToSatang > converts baht text to satang 2ms
+ ✓ src/lib/price.test.ts > bahtToSatang > rejects bad prices 0ms
+ ✓ src/lib/cart.test.ts > cartReducer > TEST-F03-17 adding the same item twice gives one line with quantity 2 3ms
+ ✓ src/lib/cart.test.ts > cartReducer > TEST-F03-18 quantity is clamped to 1-10 and a 21st different item is refused 1ms
+ ✓ src/lib/cart.test.ts > cartReducer > remove deletes the line; clear empties the cart; estimated total is price x qty 0ms
+ ✓ src/lib/cart.test.ts > cartReducer > TEST-F03-23 at 15 items every menu + is disabled (was 20 lines; 20 lines are no longer reachable) 0ms
+ ✓ src/lib/cart.test.ts > Lab 7 C-1 cart limit of 15 items in total > TEST-L7-4 total never goes above 15; + is refused at 15; every + on the menu is disabled only at 15 0ms
+ Test Files  4 passed (4)
+      Tests  9 passed (9)
+   Start at  23:27:15
+   Duration  700ms (transform 141ms, setup 0ms, collect 223ms, tests 13ms, environment 1ms, prepare 900ms)
+== npx playwright test
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "cafe_e2e", schema "public" at "localhost:5433"
+
+5 migrations found in prisma/migrations
+
+
+No pending migrations to apply.
+Seed done: 3 users, 6 menu items.
+
+Running 104 tests using 1 worker
+
+  ok   1 [phone] › e2e\a11y.spec.ts:27:7 › NFR-09 axe: no critical or serious violations › TEST-A11Y-01 login page (2.0s)
+  ok   2 [phone] › e2e\a11y.spec.ts:33:7 › NFR-09 axe: no critical or serious violations › TEST-A11Y-02 customer: menu, cart, my orders, order detail (7.7s)
+  ok   3 [phone] › e2e\a11y.spec.ts:49:7 › NFR-09 axe: no critical or serious violations › TEST-A11Y-03 operator: queue, menu items, sales (5.1s)
+  ok   4 [phone] › e2e\a11y.spec.ts:69:7 › NFR-09 keyboard: dialogs › TEST-A11Y-04 cancel dialog: Escape closes it and focus returns to the Cancel order button (1.4s)
+  ok   5 [phone] › e2e\a11y.spec.ts:83:7 › NFR-09 keyboard: dialogs › TEST-A11Y-05 reject dialog: Tab stays inside the dialog, Escape returns focus to Reject (1.6s)
+  ok   6 [phone] › e2e\a11y.spec.ts:102:7 › UAT findings › TEST-A11Y-06 #130 opening Cart on a phone moves keyboard focus into the cart (1.2s)
+  ok   7 [phone] › e2e\a11y.spec.ts:112:7 › UAT findings › TEST-A11Y-07 #131 login field errors are linked to their inputs and announced (698ms)
+  ok   8 [phone] › e2e\a11y.spec.ts:126:7 › UAT findings › TEST-A11Y-08 #133 the email error clears when the email is corrected (896ms)
+  ok   9 [phone] › e2e\auth.spec.ts:5:7 › F-01 login, logout, guards › TEST-F01-12 customer and operator land on their home; logout ends the session (2.5s)
+  ok  10 [phone] › e2e\auth.spec.ts:20:7 › F-01 login, logout, guards › TEST-L5-7 login page shows the release note (visible change for the deploy proof) (658ms)
+  ok  11 [phone] › e2e\auth.spec.ts:25:7 › F-01 login, logout, guards › TEST-F01-13 wrong password shows the message, clears the password, keeps the email (1.5s)
+  ok  12 [phone] › e2e\auth.spec.ts:33:7 › F-01 login, logout, guards › TEST-F01-14 guards: logged out -> /login; customer on operator page -> own home with notice (1.9s)
+  ok  13 [phone] › e2e\cancel-reject.spec.ts:20:7 › F-06 cancel and reject › TEST-F06-17 Keep order closes the confirm and leaves the order PLACED (1.6s)
+  ok  14 [phone] › e2e\cancel-reject.spec.ts:31:7 › F-06 cancel and reject › TEST-F06-18 cancelling shows the toast, the new status and no Cancel button (1.6s)
+  ok  15 [phone] › e2e\cancel-reject.spec.ts:42:7 › F-06 cancel and reject › TEST-F06-19 a reason under 3 characters is not sent (1.7s)
+  ok  16 [phone] › e2e\cancel-reject.spec.ts:52:7 › F-06 cancel and reject › TEST-F06-20 operator rejects with a reason and the customer sees it (3.6s)
+  ok  17 [phone] › e2e\cancel-reject.spec.ts:67:7 › F-06 cancel and reject › TEST-F06-21 order cancelled after the page loaded: accept and reject show the server text (1.4s)
+  ok  18 [phone] › e2e\fulfilment.spec.ts:25:7 › F-07 fulfilment › TEST-F07-16 tabs with counts; each card shows only its next button (1.3s)
+  ok  19 [phone] › e2e\fulfilment.spec.ts:39:7 › F-07 fulfilment › TEST-F07-17 Start preparing, Mark ready, Mark picked up: toast and card moves each time (1.8s)
+  ok  20 [phone] › e2e\fulfilment.spec.ts:54:7 › F-07 fulfilment › TEST-F07-18 order moved by another staff member: the 409 text shows and the list reloads (1.5s)
+  ok  21 [phone] › e2e\fulfilment.spec.ts:64:7 › F-07 fulfilment › TEST-F07-19 the customer sees the step the operator set (2.4s)
+  ok  22 [phone] › e2e\lab6-fixes.spec.ts:11:7 › Lab 6 UAT defect regressions › TEST-L6-123 phone cart bar does not cover the last menu item (#123) (1.2s)
+  -   23 [phone] › e2e\lab6-fixes.spec.ts:32:7 › Lab 6 UAT defect regressions › TEST-L6-122 access warning clears on logout and on next navigation (#122)
+  -   24 [phone] › e2e\lab6-fixes.spec.ts:56:7 › Lab 6 UAT defect regressions › TEST-L6-124 Order placed banner disappears after reload and after status becomes ACCEPTED (#124)
+  -   25 [phone] › e2e\lab6-fixes.spec.ts:83:7 › Lab 6 UAT defect regressions › TEST-L6-125 desktop split view keeps list status synced when Refresh status runs (#125)
+  -   26 [phone] › e2e\lab6-fixes.spec.ts:101:7 › Lab 6 UAT defect regressions › TEST-L6-126 login 400 shows server validation message instead of generic network error (#126)
+  ok  27 [phone] › e2e\lab6-fixes.spec.ts:120:7 › Lab 6 UAT defect regressions › TEST-L6-128 cart badge counts cart lines rather than total item quantities (#128) (1.4s)
+  ok  28 [phone] › e2e\lab6-fixes.spec.ts:139:7 › Lab 6 UAT defect regressions › TEST-L6-129 phone top bar displays Campus Café brand without horizontal overflow (#129) (1.1s)
+  -   29 [phone] › e2e\lab6-fixes.spec.ts:149:7 › Lab 6 UAT defect regressions › TEST-L6-132 desktop operator queue uses a semantic table with column headers (#132)
+  ok  30 [phone] › e2e\login-rate-limit.spec.ts:13:7 › F-12 login rate limit › TEST-12.8 five wrong logins show the message and disable Log in (3.3s)
+  ok  31 [phone] › e2e\menu-admin.spec.ts:20:7 › F-05 operator menu › TEST-5.15 operator opens Menu and sees items, switches and Add item (1.1s)
+  ok  32 [phone] › e2e\menu-admin.spec.ts:29:7 › F-05 operator menu › TEST-5.16 edit a price and toggle sold out; both persist after reload (1.8s)
+  ok  33 [phone] › e2e\menu-admin.spec.ts:46:7 › F-05 operator menu › TEST-5.17 duplicate name shows the message under Name and keeps typed values (1.5s)
+  ok  34 [phone] › e2e\menu.spec.ts:5:7 › F-02 menu › TEST-F02-08 prices in baht; sold-out item greyed with a disabled add button (1.4s)
+  ok  35 [phone] › e2e\menu.spec.ts:16:7 › F-02 menu › TEST-F02-09 menu load error shows the message; Reload menu loads it (1.5s)
+  ok  36 [phone] › e2e\order-filter.spec.ts:22:7 › F-11 customer status filter › TEST-F11-16 the Ready chip puts the status in the URL and shows only Ready orders (1.7s)
+  ok  37 [phone] › e2e\order-search.spec.ts:22:7 › F-11 operator search › TEST-F11-17 search by name and status shows matching cards; Clear brings the queue back (1.9s)
+  ok  38 [phone] › e2e\orders.spec.ts:20:7 › F-03 place order › TEST-L7-5 at 15 items the cart shows a warning and + is disabled; the order is still placed (2.6s)
+  ok  39 [phone] › e2e\orders.spec.ts:36:7 › F-03 place order › TEST-F03-19 add Latte twice + Thai Milk Tea, place order, see server total and the order in My orders (3.2s)
+  ok  40 [phone] › e2e\orders.spec.ts:68:7 › F-03 place order › TEST-F03-20 item sells out while in the cart: message names it, cart kept, line marked, nothing saved (2.1s)
+  ok  41 [phone] › e2e\orders.spec.ts:86:5 › TEST-F03-24 phone tabs read Menu, Cart, My orders; desktop sidebar unchanged (design Menu.html) (983ms)
+  ok  42 [phone] › e2e\payment.spec.ts:14:7 › F-08 payment › TEST-8.16 customer pays an unpaid order; the Paid badge persists after reload (1.6s)
+  ok  43 [phone] › e2e\payment.spec.ts:26:7 › F-08 payment › TEST-8.18 payment card says Simulated and has no card fields (1.4s)
+  ok  44 [phone] › e2e\payment.spec.ts:36:7 › F-08 payment › TEST-8.17 READY unpaid order disables Mark picked up until paid and refreshed (1.5s)
+  ok  45 [phone] › e2e\pickup-slots.spec.ts:29:7 › F-09 pickup slot picker › TEST-F09-15 the cart lists ASAP and the slots; past the cut-off ones are disabled and say Closed (1.4s)
+  ok  46 [phone] › e2e\pickup-slots.spec.ts:41:7 › F-09 pickup slot picker › TEST-F09-16 picking 10:30 and placing the order shows Pickup 10:30 on the order (1.8s)
+  ok  47 [phone] › e2e\pickup-slots.spec.ts:49:7 › F-09 pickup slot picker › TEST-F09-17 slot filled by someone else after the page loaded: the server text shows under the picker, slots reload, cart kept (2.3s)
+  ok  48 [phone] › e2e\queue.spec.ts:14:7 › F-04 operator queue › TEST-F04-11 operator sees PLACED orders oldest first with the count (1.5s)
+  ok  49 [phone] › e2e\queue.spec.ts:26:7 › F-04 operator queue › TEST-F04-12 accept shows success and removes the card (1.3s)
+  ok  50 [phone] › e2e\queue.spec.ts:35:7 › F-04 operator queue › TEST-F04-13 order accepted elsewhere: 409 message and the list reloads (1.3s)
+  ok  51 [phone] › e2e\sales.spec.ts:30:7 › F-10 sales summary › TEST-10.9 operator sees cards, per-day table and top 3 for a date range (1.7s)
+  ok  52 [phone] › e2e\sales.spec.ts:47:7 › F-10 sales summary › TEST-10.9 empty period shows the empty message; a bad range shows the server message (1.8s)
+  ok  53 [desktop] › e2e\a11y.spec.ts:27:7 › NFR-09 axe: no critical or serious violations › TEST-A11Y-01 login page (1.2s)
+  ok  54 [desktop] › e2e\a11y.spec.ts:33:7 › NFR-09 axe: no critical or serious violations › TEST-A11Y-02 customer: menu, cart, my orders, order detail (6.3s)
+  ok  55 [desktop] › e2e\a11y.spec.ts:49:7 › NFR-09 axe: no critical or serious violations › TEST-A11Y-03 operator: queue, menu items, sales (5.1s)
+  ok  56 [desktop] › e2e\a11y.spec.ts:69:7 › NFR-09 keyboard: dialogs › TEST-A11Y-04 cancel dialog: Escape closes it and focus returns to the Cancel order button (1.6s)
+  ok  57 [desktop] › e2e\a11y.spec.ts:83:7 › NFR-09 keyboard: dialogs › TEST-A11Y-05 reject dialog: Tab stays inside the dialog, Escape returns focus to Reject (1.9s)
+  -   58 [desktop] › e2e\a11y.spec.ts:102:7 › UAT findings › TEST-A11Y-06 #130 opening Cart on a phone moves keyboard focus into the cart
+  ok  59 [desktop] › e2e\a11y.spec.ts:112:7 › UAT findings › TEST-A11Y-07 #131 login field errors are linked to their inputs and announced (755ms)
+  ok  60 [desktop] › e2e\a11y.spec.ts:126:7 › UAT findings › TEST-A11Y-08 #133 the email error clears when the email is corrected (659ms)
+  ok  61 [desktop] › e2e\auth.spec.ts:5:7 › F-01 login, logout, guards › TEST-F01-12 customer and operator land on their home; logout ends the session (2.0s)
+  ok  62 [desktop] › e2e\auth.spec.ts:20:7 › F-01 login, logout, guards › TEST-L5-7 login page shows the release note (visible change for the deploy proof) (696ms)
+  ok  63 [desktop] › e2e\auth.spec.ts:25:7 › F-01 login, logout, guards › TEST-F01-13 wrong password shows the message, clears the password, keeps the email (1.3s)
+  ok  64 [desktop] › e2e\auth.spec.ts:33:7 › F-01 login, logout, guards › TEST-F01-14 guards: logged out -> /login; customer on operator page -> own home with notice (1.8s)
+  ok  65 [desktop] › e2e\cancel-reject.spec.ts:20:7 › F-06 cancel and reject › TEST-F06-17 Keep order closes the confirm and leaves the order PLACED (1.6s)
+  ok  66 [desktop] › e2e\cancel-reject.spec.ts:31:7 › F-06 cancel and reject › TEST-F06-18 cancelling shows the toast, the new status and no Cancel button (1.4s)
+  ok  67 [desktop] › e2e\cancel-reject.spec.ts:42:7 › F-06 cancel and reject › TEST-F06-19 a reason under 3 characters is not sent (1.4s)
+  ok  68 [desktop] › e2e\cancel-reject.spec.ts:52:7 › F-06 cancel and reject › TEST-F06-20 operator rejects with a reason and the customer sees it (3.2s)
+  ok  69 [desktop] › e2e\cancel-reject.spec.ts:67:7 › F-06 cancel and reject › TEST-F06-21 order cancelled after the page loaded: accept and reject show the server text (1.6s)
+  ok  70 [desktop] › e2e\fulfilment.spec.ts:25:7 › F-07 fulfilment › TEST-F07-16 tabs with counts; each card shows only its next button (1.7s)
+  ok  71 [desktop] › e2e\fulfilment.spec.ts:39:7 › F-07 fulfilment › TEST-F07-17 Start preparing, Mark ready, Mark picked up: toast and card moves each time (1.9s)
+  ok  72 [desktop] › e2e\fulfilment.spec.ts:54:7 › F-07 fulfilment › TEST-F07-18 order moved by another staff member: the 409 text shows and the list reloads (1.6s)
+  ok  73 [desktop] › e2e\fulfilment.spec.ts:64:7 › F-07 fulfilment › TEST-F07-19 the customer sees the step the operator set (2.9s)
+  -   74 [desktop] › e2e\lab6-fixes.spec.ts:11:7 › Lab 6 UAT defect regressions › TEST-L6-123 phone cart bar does not cover the last menu item (#123)
+  ok  75 [desktop] › e2e\lab6-fixes.spec.ts:32:7 › Lab 6 UAT defect regressions › TEST-L6-122 access warning clears on logout and on next navigation (#122) (3.0s)
+  ok  76 [desktop] › e2e\lab6-fixes.spec.ts:56:7 › Lab 6 UAT defect regressions › TEST-L6-124 Order placed banner disappears after reload and after status becomes ACCEPTED (#124) (2.5s)
+  ok  77 [desktop] › e2e\lab6-fixes.spec.ts:83:7 › Lab 6 UAT defect regressions › TEST-L6-125 desktop split view keeps list status synced when Refresh status runs (#125) (1.8s)
+  ok  78 [desktop] › e2e\lab6-fixes.spec.ts:101:7 › Lab 6 UAT defect regressions › TEST-L6-126 login 400 shows server validation message instead of generic network error (#126) (1.1s)
+  ok  79 [desktop] › e2e\lab6-fixes.spec.ts:120:7 › Lab 6 UAT defect regressions › TEST-L6-128 cart badge counts cart lines rather than total item quantities (#128) (1.6s)
+  -   80 [desktop] › e2e\lab6-fixes.spec.ts:139:7 › Lab 6 UAT defect regressions › TEST-L6-129 phone top bar displays Campus Café brand without horizontal overflow (#129)
+  ok  81 [desktop] › e2e\lab6-fixes.spec.ts:149:7 › Lab 6 UAT defect regressions › TEST-L6-132 desktop operator queue uses a semantic table with column headers (#132) (2.7s)
+  ok  82 [desktop] › e2e\login-rate-limit.spec.ts:13:7 › F-12 login rate limit › TEST-12.8 five wrong logins show the message and disable Log in (3.0s)
+  ok  83 [desktop] › e2e\menu-admin.spec.ts:20:7 › F-05 operator menu › TEST-5.15 operator opens Menu and sees items, switches and Add item (1.2s)
+  ok  84 [desktop] › e2e\menu-admin.spec.ts:29:7 › F-05 operator menu › TEST-5.16 edit a price and toggle sold out; both persist after reload (2.3s)
+  ok  85 [desktop] › e2e\menu-admin.spec.ts:46:7 › F-05 operator menu › TEST-5.17 duplicate name shows the message under Name and keeps typed values (2.1s)
+  ok  86 [desktop] › e2e\menu.spec.ts:5:7 › F-02 menu › TEST-F02-08 prices in baht; sold-out item greyed with a disabled add button (1.1s)
+  ok  87 [desktop] › e2e\menu.spec.ts:16:7 › F-02 menu › TEST-F02-09 menu load error shows the message; Reload menu loads it (1.7s)
+  ok  88 [desktop] › e2e\order-filter.spec.ts:22:7 › F-11 customer status filter › TEST-F11-16 the Ready chip puts the status in the URL and shows only Ready orders (1.8s)
+  ok  89 [desktop] › e2e\order-search.spec.ts:22:7 › F-11 operator search › TEST-F11-17 search by name and status shows matching cards; Clear brings the queue back (1.7s)
+  ok  90 [desktop] › e2e\orders.spec.ts:20:7 › F-03 place order › TEST-L7-5 at 15 items the cart shows a warning and + is disabled; the order is still placed (1.8s)
+  ok  91 [desktop] › e2e\orders.spec.ts:36:7 › F-03 place order › TEST-F03-19 add Latte twice + Thai Milk Tea, place order, see server total and the order in My orders (2.5s)
+  ok  92 [desktop] › e2e\orders.spec.ts:68:7 › F-03 place order › TEST-F03-20 item sells out while in the cart: message names it, cart kept, line marked, nothing saved (1.8s)
+  ok  93 [desktop] › e2e\orders.spec.ts:86:5 › TEST-F03-24 phone tabs read Menu, Cart, My orders; desktop sidebar unchanged (design Menu.html) (1.0s)
+  ok  94 [desktop] › e2e\payment.spec.ts:14:7 › F-08 payment › TEST-8.16 customer pays an unpaid order; the Paid badge persists after reload (1.7s)
+  ok  95 [desktop] › e2e\payment.spec.ts:26:7 › F-08 payment › TEST-8.18 payment card says Simulated and has no card fields (1.4s)
+  ok  96 [desktop] › e2e\payment.spec.ts:36:7 › F-08 payment › TEST-8.17 READY unpaid order disables Mark picked up until paid and refreshed (1.6s)
+  ok  97 [desktop] › e2e\pickup-slots.spec.ts:29:7 › F-09 pickup slot picker › TEST-F09-15 the cart lists ASAP and the slots; past the cut-off ones are disabled and say Closed (1.2s)
+  ok  98 [desktop] › e2e\pickup-slots.spec.ts:41:7 › F-09 pickup slot picker › TEST-F09-16 picking 10:30 and placing the order shows Pickup 10:30 on the order (2.5s)
+  ok  99 [desktop] › e2e\pickup-slots.spec.ts:49:7 › F-09 pickup slot picker › TEST-F09-17 slot filled by someone else after the page loaded: the server text shows under the picker, slots reload, cart kept (1.7s)
+  ok 100 [desktop] › e2e\queue.spec.ts:14:7 › F-04 operator queue › TEST-F04-11 operator sees PLACED orders oldest first with the count (1.2s)
+  ok 101 [desktop] › e2e\queue.spec.ts:26:7 › F-04 operator queue › TEST-F04-12 accept shows success and removes the card (1.7s)
+  ok 102 [desktop] › e2e\queue.spec.ts:35:7 › F-04 operator queue › TEST-F04-13 order accepted elsewhere: 409 message and the list reloads (1.7s)
+  ok 103 [desktop] › e2e\sales.spec.ts:30:7 › F-10 sales summary › TEST-10.9 operator sees cards, per-day table and top 3 for a date range (1.7s)
+  ok 104 [desktop] › e2e\sales.spec.ts:47:7 › F-10 sales summary › TEST-10.9 empty period shows the empty message; a bad range shows the server message (1.4s)
+
+  8 skipped
+  96 passed (3.5m)
