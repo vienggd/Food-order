@@ -150,3 +150,7 @@ Version: `v1.0.0` `ab63b62` on https://food-order-d4jdyxqbca-as.a.run.app. Steps
 ![403 FORBIDDEN for a customer on the sales API](evidence/redeploy-13dec/P3-alice-api-sales-403.png)
 ![404 NOT_FOUND for another customer's order](evidence/redeploy-13dec/P4-alice-api-order26-404.png)
 ![401 UNAUTHENTICATED when logged out](evidence/redeploy-13dec/P5-loggedout-api-orders-401.png)
+
+6. **Rule rejection on the new revision (F-12, BR-20, BR-21, NFR-08).** Logged out, made-up email `final-lock-2041@cafe.test` (no real account), 6 wrong passwords. Expected: tries 1–5 "Incorrect email or password.", try 6 locked. Actual: tries 1–5 "Incorrect email or password."; try 6 "Too many failed logins. Try again in 15 minutes." and **Log in** disabled; the API then answered `429 RATE_LIMITED` with `Retry-After: 886` (13 Dec, 13:41 UTC).
+
+![Login lock after 5 failed logins on the new revision: 429 RATE_LIMITED](evidence/redeploy-13dec/P8-login-lock-429-after-redeploy.png)
