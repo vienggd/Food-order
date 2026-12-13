@@ -66,6 +66,7 @@ const CSS = `
   pre code { background: none; padding: 0; }
   .fig { display: inline-block; vertical-align: top; width: 31%; margin: 0 1.5% 8px 0; break-inside: avoid; }
   .fig.wide { width: 48%; }
+  .fig.full { width: 98%; }
   .fig img { width: 100%; max-height: 115mm; object-fit: contain; object-position: top; border: 1px solid #d9cbb8; border-radius: 4px; }
   .cap { display: block; font-size: 7.4pt; color: #6e5e4f; margin-top: 2px; }
   a { color: #2f4a3a; }
@@ -99,7 +100,7 @@ function renderMarkdown(file) {
       }
       src = pathToFileURL(diskPath).href;
     }
-    const wide = /desktop|github/.test(href) ? " wide" : "";
+    const wide = /redeploy-13dec/.test(href) ? " full" : /desktop|github/.test(href) ? " wide" : "";
     return `<span class="fig${wide}"><img src="${src}" alt="${text}"><span class="cap">${text}</span></span>`;
   };
   return marked.parse(md, { renderer, gfm: true });

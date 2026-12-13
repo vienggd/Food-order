@@ -21,9 +21,69 @@ Full output: [`evidence/final-run-v1.0.0.txt`](evidence/final-run-v1.0.0.txt). C
 
 **Skipped tests (8, by design, not hidden failures):** single-viewport tests that only make sense on one screen size — TEST-L6-122, 124, 125, 126, 132 run on desktop only; TEST-L6-123, 129 and TEST-A11Y-06 run on phone only. Each runs and passes in its own viewport. No required test is disabled and no assertion was weakened.
 
-**Test excerpts in the PDF** (one rule, one access check), taken from the `v1.0.0` run:
-- Rule: BR-15 "no pickup before payment" — `server/tests/payments.test.ts` (`F-08 BR-15 PICKED_UP requires PAID`): advance READY → PICKED_UP on an UNPAID order returns 409 `INVALID_STATE` and the order stays READY.
-- Access: NFR-02 — `server/tests/orders.test.ts` TEST-F03-14 (another customer's order and a missing id give the same 404, no order data) and `server/tests/operator.test.ts` TEST-F04-09 (customers get 403 and anonymous users 401 on operator endpoints; order unchanged).
+**Test excerpts** (one domain rule, one access restriction): real code from tag `v1.0.0` (`ab63b62`), with their lines from the `v1.0.0` run (`evidence/final-run-v1.0.0.txt`). Setup for both: Vitest + Supertest against a real PostgreSQL test database, emptied and seeded again before each test (`beforeEach`: `resetDb()` from `server/tests/helpers.ts`, then `seed()`).
+
+*Excerpt 1 — business rule BR-15 "no pickup before payment"* (F-08; `server/tests/payments.test.ts`):
+
+```ts
+describe("F-08 BR-15 PICKED_UP requires PAID", () => {
+  const advance = (id: number, from = "READY", cookie = staff) =>
+    request(app).post(`/api/operator/orders/${id}/advance`).set("Cookie", cookie).send({ from });
+
+  it("TEST-8.14 blocks READY -> PICKED_UP while UNPAID with 409 and leaves READY unchanged", async () => {
+    const o = await makeOrder("alice@cafe.test", "READY", "UNPAID");
+    const res = await advance(o.id);
+    expect(res.status).toBe(409);
+    expect(res.body.error).toMatchObject({
+      code: "INVALID_STATE",
+      message: `Order #${o.id} is not paid yet.`,
+      details: { status: "READY", paymentStatus: "UNPAID" },
+    });
+    const r = await row(o.id);
+    expect([r.status, r.paymentStatus, r.pickedUpAt]).toEqual(["READY", "UNPAID", null]);
+  });
+```
+
+Result on `v1.0.0`:
+
+```text
+✓ tests/payments.test.ts > F-08 BR-15 PICKED_UP requires PAID > TEST-8.14 blocks READY -> PICKED_UP while UNPAID with 409 and leaves READY unchanged 660ms
+✓ tests/payments.test.ts > F-08 BR-15 PICKED_UP requires PAID > TEST-8.15 allows READY -> PICKED_UP when PAID and sets pickedUpAt 538ms
+```
+
+*Excerpt 2 — access restriction NFR-02 / FR-04* (record ownership and role; `server/tests/orders.test.ts`, `server/tests/operator.test.ts`):
+
+```ts
+it("TEST-F03-14 another customer's order and a missing id both give the same 404", async () => {
+  const bobs = await place(bob, { items: [{ menuItemId: menu["Latte"], quantity: 1 }] });
+  const other = await get(alice, `/api/orders/${bobs.body.id}`);
+  const missing = await get(alice, "/api/orders/99999");
+  for (const res of [other, missing]) {
+    expect(res.status).toBe(404);
+    expect(res.body).toEqual({ error: { code: "NOT_FOUND", message: "Order not found.", details: null } });
+  }
+});
+
+it("TEST-F04-09 customers get 403 and anonymous users 401 on both endpoints; order unchanged", async () => {
+  const o = await makeOrder("alice@cafe.test", "PLACED");
+  expect((await queue(alice)).status).toBe(403);
+  expect((await accept(o.id, alice)).status).toBe(403);
+  expect((await request(app).get("/api/operator/orders")).status).toBe(401);
+  expect((await request(app).post(`/api/operator/orders/${o.id}/accept`)).status).toBe(401);
+  expect(await statusOf(o.id)).toBe("PLACED");
+});
+```
+
+Result on `v1.0.0`:
+
+```text
+✓ tests/orders.test.ts > F-03 GET /api/orders and /api/orders/:id > TEST-F03-14 another customer's order and a missing id both give the same 404 1447ms
+✓ tests/operator.test.ts > F-04 accept > TEST-F04-09 customers get 403 and anonymous users 401 on both endpoints; order unchanged 568ms
+ Test Files  17 passed (17)
+      Tests  201 passed (201)
+```
+
+The same rules hold on the live app: Part A Demo 6 (403, 404, 401 and the 429 login lock on revision `food-order-00021-9xr`).
 
 ## D.2 Lab 6 UAT with EN-009_P3 (closed)
 
