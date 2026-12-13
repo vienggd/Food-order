@@ -7,7 +7,7 @@ Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**.
 | Field | Value |
 |---|---|
 | Title | `CPE334 Sec131 Est — Campus Café Pre-order — Final demo v1.0.0` |
-| YouTube link (Unlisted, anyone with the link can view) | @@YT@@ |
+| YouTube link (Unlisted, anyone with the link can view) | **https://youtu.be/pUEHxnoEn3k** |
 | Length | **3:47** (under the 4:00 limit) |
 | Assessed release | tag `v1.0.0`, commit `ab63b62`, Cloud Run revision `food-order-00020-8ss` (recorded 11 Dec); the same commit was redeployed on 13 Dec as `food-order-00021-9xr` (Part D, UAT-PERSIST) |
 | Presenters | vieng (Garunyapas Danpitakkul, 67070503404) and ninja (Dechayut Panyawutvorakul, 67070503414), **sitting together** at one laptop, one screen recording with both faces in a camera box. Not a video call. |
