@@ -19,7 +19,7 @@ Allowed final values (handout): `PASS`, `FAIL`, `SKIPPED`, `INCOMPLETE`, each wi
 | System-Level SDS | `docs/system-sds.md` (version 4, 28 Nov 2026) | Includes `login_failures`, the sales API and the 429 path |
 | All feature contracts with AC and STS | `docs/sprint_1/sprints/sprint-1/F-01..F-04`, `docs/sprint_2/sprints/F-05..F-12` | Appendices; F-12 is v1.1 (AC-12.9 added from review) |
 | Requirement-to-verification matrix, per AC | `docs/traceability.md` (version 4, 28 Nov 2026) | 174 AC, each with a passing test on `a6c9645` |
-| Whole-baseline matrix and NFR checks | this file, sections C1 to C4 | Final column waits for `v1.0.0` |
+| Whole-baseline matrix and NFR checks | this file, sections C1 to C4 | Final column filled from the `v1.0.0` run (`ab63b62`) |
 
 Detailed documents go into appendices of the same PDF with internal page references (handout section 4).
 

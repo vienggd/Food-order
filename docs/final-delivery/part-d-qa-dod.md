@@ -2,7 +2,7 @@
 
 Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Rubric: `project_final_delivery_v1.pdf` §3.4 (20 pts).
 
-> **Rule (§2, §3.4):** final results must come from the final version. Every cell marked **PENDING `v1.0.0`** is filled from runs on the exact `v1.0.0` commit on `main` after it is deployed. Earlier runs are kept only to show history; they are never used as the final result.
+> **Rule (§2, §3.4):** final results must come from the final version. Every result below comes from runs on the exact `v1.0.0` commit (`ab63b62`) on `main`, after it was deployed. Earlier runs are kept only to show history; they are never used as the final result.
 
 Assessed version: tag **`v1.0.0`**, commit `ab63b62` (release PR #261), Cloud Run revision `food-order-00020-8ss`, live URL https://food-order-d4jdyxqbca-as.a.run.app.
 
@@ -39,28 +39,36 @@ Testers: **EN-009_P3** (Kirakit Kingkaew, Nattakit Prasertsak). They did not bui
 
 | Case | What | Lab 6 case reused | Tester | Version | Result |
 |---|---|---|---|---|---|
-| RT-00 | Version check, sales baseline | — | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-01 | Order → accept → prepare → ready → pickup blocked until paid → pay → picked up | UAT-01 | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-02 | Pay then cancel → refund; no cancel after accept | — (F-06, F-08) | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-03 | Reject paid order, reason 3–200 chars → refund | — (F-06, F-08) | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-04 | 10 per item, 15 per order (Lab 7 C-1), sold-out item | UAT-02 | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-05 | Pickup slot, closed slots | — (F-09) | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-06 | Filter my orders, operator search | — (F-11) | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-07 | Sales counts only paid + picked up | — (F-10) | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-08 | 403 wrong role, 404 other customer, 401 no session (UI + API) | UAT-03 | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-09 | Login lock after 5 failures (429) | UAT-05 | | `v1.0.0` | **PENDING `v1.0.0`** |
-| RT-10 | Orders and payment states after log out / log in | UAT-04 | | `v1.0.0` | **PENDING `v1.0.0`** |
+| RT-00 | Version check, sales baseline | — | Kirakit Kingkaew (A, `songt888`), 12 Dec 10:08 ICT | `v1.0.0` `ab63b62` | **PASS** — `/api/ready` 200, database connected; baseline S0 = ฿0.00, C0 = 0 |
+| RT-01 | Order → accept → prepare → ready → pickup blocked until paid → pay → picked up | UAT-01 | Kirakit Kingkaew (A, `songt888`), 12 Dec 10:08 ICT | `v1.0.0` `ab63b62` | **PASS** — order #24, ฿185.00; pickup blocked while unpaid; after simulated payment PICKED_UP and Paid, still Paid after reload |
+| RT-02 | Pay then cancel → refund; no cancel after accept | — (F-06, F-08) | Kirakit Kingkaew (A, `songt888`), 12 Dec 10:08 ICT | `v1.0.0` `ab63b62` | **PASS** — order #25, ฿55.00; paid, then cancelled → CANCELLED and Refunded after reload |
+| RT-03 | Reject paid order, reason 3–200 chars → refund | — (F-06, F-08) | Kirakit Kingkaew (A, `songt888`), 12 Dec 10:08 ICT | `v1.0.0` `ab63b62` | **PASS** — order #26, ฿75.00; short reason refused, valid reason saved → REJECTED and Refunded |
+| RT-04 | 10 per item, 15 per order (Lab 7 C-1), sold-out item | UAT-02 | Kirakit Kingkaew (A, `songt888`), 12 Dec 10:08 ICT | `v1.0.0` `ab63b62` | **PASS** — order #27, ฿825.00; 10-per-item and 15-per-order limits held; Croissant sold out |
+| RT-05 | Pickup slot, closed slots | — (F-09) | Kirakit Kingkaew (A, `songt888`), 12 Dec 10:08 ICT | `v1.0.0` `ab63b62` | **PASS** — order #28, ฿50.00; closed slots disabled; pickup 10:30 kept after reopening |
+| RT-06 | Filter my orders, operator search | — (F-11) | Nattakit Prasertsak (B, `stickkersz`), 12 Dec 12:20–12:43 ICT | `v1.0.0` `ab63b62` | **PASS** — Cancelled filter shows #25; search `#27` gives exactly #27, `ali` only Alice's orders, `zzzz` "No orders match your search." |
+| RT-07 | Sales counts only paid + picked up | — (F-10) | Nattakit Prasertsak (B, `stickkersz`), 12 Dec 12:20–12:43 ICT | `v1.0.0` `ab63b62` | **PASS** — sales for 12 Dec: **1 order, ฿185.00** (= S0 + ฿185.00, C0 + 1); top items Latte ×2, Americano ×1 |
+| RT-08 | 403 wrong role, 404 other customer, 401 no session (UI + API) | UAT-03 | Nattakit Prasertsak (B, `stickkersz`), 12 Dec 12:20–12:43 ICT | `v1.0.0` `ab63b62` | **PASS** — Alice `/api/operator/sales` 403 FORBIDDEN; Bob `/orders/24` "Order not found." and `/api/orders/24` 404 NOT_FOUND; logged out `/api/orders` 401 UNAUTHENTICATED |
+| RT-09 | Login lock after 5 failures (429) | UAT-05 | Nattakit Prasertsak (B, `stickkersz`), 12 Dec 12:20–12:43 ICT | `v1.0.0` `ab63b62` | **PASS with finding F-1** — tries 1–5 "Incorrect email or password.", try 6 "Too many failed logins. Try again in 15 minutes."; lock still counts down after reload (server holds BR-21). Finding: the form keeps **Log in** disabled for every email until reload → #266, minor |
+| RT-10 | Orders and payment states after log out / log in | UAT-04 | Nattakit Prasertsak (B, `stickkersz`), 12 Dec 12:20–12:43 ICT | `v1.0.0` `ab63b62` | **PASS** — after a fresh log in: #24 PICKED_UP/Paid ฿185.00, #25 CANCELLED/Refunded, #27 PLACED/Unpaid (Alice); #26 REJECTED/Refunded with its reason, #28 PLACED pickup 10:30 (Bob) |
 
-Acceptance decision by EN-009_P3: **PENDING `v1.0.0`**. Any finding becomes an Issue, is triaged, and a fixed defect is re-tested by EN-009_P3 on the fixed version.
+**Result: 11 cases — 10 PASS, 1 PASS with finding (RT-09), 0 FAIL.** Both halves ran on the same day on the same orders (#24–#28), so the RT-07 sales check is valid.
+
+**Acceptance decision by EN-009_P3: Accepted with findings (F-1)** for `v1.0.0` (`ab63b62`), signed by Kirakit Kingkaew and Nattakit Prasertsak on 12 Dec 2026 (`songt888/event-registration-system#280`). Their reason: every rule in the cases held; F-1 is a minor UI defect that breaks no business rule and leaks no data.
+
+**Our answer to F-1:** triaged on #266 as a **minor UI defect** — the server lock per email is correct (BR-21, NFR-08 hold); only the form state is wrong. It is not fixed in the frozen `v1.0.0`; it is in the defect register (D.4) with its next action.
+
+### D.3b Our final UAT of EN-009_P3's app (we were the testers)
+
+We ran EN-009_P3's final UAT on their `v1.0.1` (`5f2314a`) on 13 Dec 2026: **16 cases (UAT-01..13 and their re-tests RT-1..RT-3), all PASS**, one minor layout note (F-1: on a narrow screen the organizer table scrolls inside its box, so some buttons are off screen until you scroll it). No critical or major defect. Decision: **Accepted with notes**, signed by vieng and ninja. Results, run ids and screenshots: `songt888/event-registration-system#281`.
 
 **Our own post-deployment checks** (developer checks, listed separately because they are not independent acceptance):
 
 | Check | How | Result |
 |---|---|---|
 | Health | `GET /api/ready` → `{"status":"ready","db":"connected"}` | **PASS** 10 Dec 23:23, [`evidence/live-checks-v1.0.0.txt`](evidence/live-checks-v1.0.0.txt) |
-| Data survives redeploy (UAT-PERSIST) | place and pay an order, staff picks it up → note order and sales total → re-run the Deploy demo workflow for the same commit (new revision) → read the order and the sales total back | **PENDING `v1.0.0`** |
+| Data survives redeploy (UAT-PERSIST) | place and pay an order, staff picks it up → note order and sales total → re-run the Deploy demo workflow for the same commit (new revision) → read the order and the sales total back | **PASS**: before = EN-009_P3's 12 Dec record on `food-order-00020-8ss` (#24–#28, sales 1 order ฿185.00); redeploy run `49111642869` (13 Dec, same `ab63b62`) → revision `food-order-00021-9xr`; read-back 13 Dec 13:29 UTC: all five orders, payments and the 12 Dec sales unchanged (Part A, Demo 6) |
 | NFR-08 live | 5 wrong logins for a throwaway email → 6th gets 429 with `Retry-After` | **PASS**: tries 1–5 → 401 "Incorrect email or password.", 6–7 → 429 `RATE_LIMITED`, `Retry-After: 900` |
-| NFR-02 live | anonymous 401, customer on operator API 403, other customer's order 404 | anonymous: **PASS** (401 `UNAUTHENTICATED` on `/api/auth/me`, `/api/orders`, `/api/orders/1`, `/api/operator/orders`, `/api/operator/sales`, `/api/slots`, `/api/menu`); 403 and 404 need a login: covered by EN-009_P3 RT-08 |
+| NFR-02 live | anonymous 401, customer on operator API 403, other customer's order 404 | **PASS**: anonymous 401 `UNAUTHENTICATED` on `/api/auth/me`, `/api/orders`, `/api/orders/1`, `/api/operator/orders`, `/api/operator/sales`, `/api/slots`, `/api/menu` (10 Dec); Alice `/api/operator/sales` 403 and `/api/orders/26` 404 on `food-order-00021-9xr` (13 Dec, Part A Demo 6), also EN-009_P3 RT-08 |
 
 ## D.4 Defect register
 
@@ -77,9 +85,9 @@ Acceptance decision by EN-009_P3: **PENDING `v1.0.0`**. Any finding becomes an I
 | #132 | EN-009_P3, Lab 6 | as triaged | queue column labels hidden from assistive tech | #138, #174 `b5bddb9` | EN-009_P3 PASS on `39bda5e` | Closed |
 | F-12 race | ninja, review of PR #223 (Sprint 3) | major | 20 parallel wrong logins all got 401 (limit bypassed) | contract v1.1 AC-12.9, RED then fix in #223 | TEST-12.9 + live check (5×401, 15×429) on `17211cf` | Closed |
 | TEST-A11Y-03 | regression on `a6c9645` (Sprint 3) | minor (test only) | test locator matched two headings | #239 `2dd7f21` | 0 failed on `0ec0cf7` | Closed |
-| Final re-test findings | EN-009_P3, 12 Dec | — | — | — | — | **PENDING `v1.0.0`** |
+| #266 (F-1) | EN-009_P3 (Nattakit Prasertsak), RT-09 on `v1.0.0`, 12 Dec | minor (UI only) | after the 6th failed login the **Log in** button stays disabled for every email until the page is reloaded; the server lock per email is correct (BR-21, NFR-08 hold), no data exposed | not fixed in the frozen `v1.0.0`; next action: reset the form lock when the email field changes, with a Playwright test | — | **Open** (known; accepted by EN-009_P3 as "Accepted with findings") |
 
-**Open critical or major defects:** none known at the time of writing; confirmed again after the `v1.0.0` re-test. **Blockers:** none known.
+**Open critical or major defects:** none — confirmed by the independent `v1.0.0` re-test (10 PASS, 1 PASS with a minor finding, #266). **Blockers:** none. **Open minor defects:** 1 (#266).
 
 ## D.5 Known limitations and technical debt
 
@@ -111,10 +119,10 @@ Only real design or code compromises are listed here. No required feature is unf
 |---|---|---|
 | All F-01..F-12 and Lab 7 C-1 built and merged to `main` | Part A completion table; release PR #261 into `main`; tag `v1.0.0` | **Done** |
 | Full automated suite passes on the exact commit, no disabled required tests | D.1, [`evidence/final-run-v1.0.0.txt`](evidence/final-run-v1.0.0.txt) | **Done** (`ab63b62`) |
-| Every FR, BR and important NFR verified | Part C matrix from the `v1.0.0` run | **PENDING `v1.0.0`** |
+| Every FR, BR and important NFR verified | Part C matrix from the `v1.0.0` run | **Done** (`ab63b62`): every FR and BR PASS; NFR-01..08 PASS; NFR-09 **INCOMPLETE** (keyboard-only walk and screen-reader pass not done, D.5) |
 | Every change reviewed by the partner and integrated through a staging branch | Part B chains; PR history | Done (all PRs reviewed and merged by the other student) |
-| Independent acceptance | D.3 (EN-009_P3 on `v1.0.0`) | **PENDING `v1.0.0`** |
-| Deployed through the pipeline; data survives redeploy | D.1 deploy run, D.3 UAT-PERSIST | Deployed: **Done** (run `48589835132`); redeploy check **PENDING** (11 Dec) |
-| Documents current (SRS, SDS, contracts, README) | Part C appendices; README | **PENDING `v1.0.0`** |
-| No secrets in Git, docs or PDF | `git grep` on `v1.0.0` + PDF review | Git: **Done** 10 Dec — the local seed password is in 0 files of `v1.0.0`; a pattern scan (keys, tokens, private keys) finds only placeholders and variable names (`deploy/deploy.sh`). PDF review **PENDING** |
+| Independent acceptance | D.3 (EN-009_P3 on `v1.0.0`) | **Done**: Accepted with findings (1 minor, #266), 12 Dec, `songt888/event-registration-system#280` |
+| Deployed through the pipeline; data survives redeploy | D.1 deploy run, D.3 UAT-PERSIST | **Done**: deployed by run `48589835132`; redeploy run `49111642869` → `food-order-00021-9xr`, data read back unchanged (UAT-PERSIST PASS) |
+| Documents current (SRS, SDS, contracts, README) | Part C appendices; README | **Done**: SRS, system SDS, feature inventory, contracts and traceability in `v1.0.0` are the versions in the appendices (Part C, C0); README setup checked in #252 |
+| No secrets in Git, docs or PDF | `git grep` on `v1.0.0` + PDF review | Git: **Done** 10 Dec — the local seed password is in 0 files of `v1.0.0`; a pattern scan (keys, tokens, private keys) finds only placeholders and variable names (`deploy/deploy.sh`). PDF: **Done** 13 Dec — text of the built PDF searched for the seed password (0 hits) and for key, token and private-key patterns (0 hits); every screenshot read at full size, passwords only as dots |
 | Known defects, limitations and debt listed | D.4, D.5 | Done |

@@ -2,7 +2,7 @@
 
 Campus Café Pre-order — Team **Est** (`vienggd/Food-order`), Section **131**. Author: **ninja** (`NinjoMUDA`), Issue **#259**. Rubric: `project_final_delivery_v1.pdf` (local copy `docs/final_project_delivery.pdf`) §3.1 (35 pts).
 
-> **State of this part (11 Dec 2026).** Every feature F-01..F-12 is built, tested and released. The final release is tag **`v1.0.0`** on `main` `ab63b62` (release PR #261, Deploy demo run `48589835132`, Cloud Run revision `food-order-00020-8ss`). Its product code is the same as `v0.4.0-sprint3` (`17211cf`); only documents changed. The official run on `ab63b62` passed: build OK, server 201, client 9, Playwright 96 passed, 8 skipped, 0 failed (`evidence/final-run-v1.0.0.txt`). Still marked **PENDING** (planned 11 Dec, both students together): the redeploy persistence check, the non-empty sales demo, the new live screenshots and the video.
+> **State of this part (13 Dec 2026).** Every feature F-01..F-12 is built, tested and released. The final release is tag **`v1.0.0`** on `main` `ab63b62` (release PR #261, Deploy demo run `48589835132`, Cloud Run revision `food-order-00020-8ss`). Its product code is the same as `v0.4.0-sprint3` (`17211cf`); only documents changed. The official run on `ab63b62` passed: build OK, server 201, client 9, Playwright 96 passed, 8 skipped, 0 failed (`evidence/final-run-v1.0.0.txt`). Done since: independent re-test by EN-009_P3 on 12 Dec (Accepted with findings, Part D), redeploy persistence check on 13 Dec (A.3, new revision `food-order-00021-9xr`), live screenshots (Demo 6) and the video (Part E).
 
 ## A.1 Final product summary and scope completion (`F-01`..`F-12`)
 
@@ -77,11 +77,11 @@ Production runs at **`https://food-order-d4jdyxqbca-as.a.run.app`** (`asia-south
 
 | Step | Evidence to collect on `v1.0.0` release | Status |
 |---|---|---|
-| 1. Pre-redeploy record | Place & pay an order on live `https://food-order-d4jdyxqbca-as.a.run.app` before the final redeploy; capture Order ID, total, and `PAID` status screenshot | **PENDING** (11 Dec) |
-| 2. Redeploy new Cloud Run revision | Trigger final release merge (`v1.0.0`) or revision rollout; record new Cloud Run revision name and `/api/ready` (`database: connected`) output | **PENDING** (11 Dec) |
-| 3. Post-redeploy read-back | Reload the live app, open **My orders** and **Operator queue** / **Sales summary**, confirm the exact pre-redeploy order & payment record persists identically | **PENDING** (11 Dec) |
+| 1. Pre-redeploy record | Place & pay an order on live `https://food-order-d4jdyxqbca-as.a.run.app` before the final redeploy; capture Order ID, total, and `PAID` status screenshot | **Done** 12 Dec on revision `food-order-00020-8ss`, recorded by EN-009_P3 (`songt888/event-registration-system#280`): #24 ฿185.00 PICKED_UP/Paid, #25 ฿55.00 CANCELLED/Refunded, #26 ฿75.00 REJECTED/Refunded, #27 ฿825.00 PLACED, #28 ฿50.00 PLACED pickup 10:30; sales 12 Dec = 1 order, ฿185.00 |
+| 2. Redeploy new Cloud Run revision | Trigger final release merge (`v1.0.0`) or revision rollout; record new Cloud Run revision name and `/api/ready` (`database: connected`) output | **Done** 13 Dec 12:50–12:55 UTC: Deploy demo run `49111642869` (manual, same `main` `ab63b62`) success, smoke test passed; new revision **`food-order-00021-9xr`**; `/api/ready` → `{"status":"ready","db":"connected"}` |
+| 3. Post-redeploy read-back | Reload the live app, open **My orders** and **Operator queue** / **Sales summary**, confirm the exact pre-redeploy order & payment record persists identically | **PASS** 13 Dec 13:29 UTC on `food-order-00021-9xr`: all five orders read back with the same status, payment and total; sales 12 Dec still 1 order, ฿185.00 (Demo 6) |
 
-## A.4 End-to-end demonstrations (current implemented flows + pending Sprint 3 screens)
+## A.4 End-to-end demonstrations (all released flows; Demo 6 is the live `v1.0.0` app)
 
 All screenshots below are real Chromium `@2x` captures (`deviceScaleFactor: 2`, `0 px` horizontal overflow).
 
@@ -120,7 +120,33 @@ Customer `alice` attempting to open `/operator/menu` in the UI is redirected to 
 
 | Demo item | Contract & verification target | Status |
 |---|---|---|
-| `F-10` Sales Summary (`/operator/sales`) | Daily order count + `PAID & PICKED_UP` revenue total (Asia/Bangkok) + Top 3 items (`AC-10.1..10.9`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S5, S6 PASS (empty state, no order was both PAID and PICKED_UP). Final demo with a paid + picked-up order: **PENDING** (11 Dec, needs a hand login) |
-| `F-12` Login Rate Limit (`POST /api/auth/login`) | 6th consecutive failed login for one email returns `429 RATE_LIMITED` + lockout banner (`BR-20`, `BR-21`, `NFR-08`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S3 PASS (tries 1–5 → 401, 6–7 → 429, `Retry-After: 900`), S4 PASS (20 parallel → 5 × 401, 15 × 429). Live on `v1.0.0` (`food-order-00020-8ss`, 10 Dec): tries 1–5 → 401, 6–7 → 429, `Retry-After: 900` — **PASS** (`evidence/live-checks-v1.0.0.txt`). Video demo: **PENDING** (11 Dec) |
-| Lab 7 `C-1` Max 15 Items on Live URL | Live Cloud Run UI & `400 VALIDATION_ERROR` rejection at 16 total items | Live checks L1–L8 PASS on `v0.3.0-rc1` (PR #229); same code in `v1.0.0`. Video demo: **PENDING** (11 Dec); EN-009_P3 re-test RT-04 |
-| Live `v1.0.0` Cloud Run E2E Walkthrough | Updated screenshots on `https://food-order-d4jdyxqbca-as.a.run.app` replacing staging screenshots above | **PENDING** (11 Dec, with the video) |
+| `F-10` Sales Summary (`/operator/sales`) | Daily order count + `PAID & PICKED_UP` revenue total (Asia/Bangkok) + Top 3 items (`AC-10.1..10.9`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S5, S6 PASS (empty state, no order was both PAID and PICKED_UP). Final: **PASS** on `v1.0.0` — EN-009_P3 RT-07 (12 Dec): 1 order, ฿185.00, Latte ×2, Americano ×1; same after the redeploy (Demo 6); shown in the video at 1:57 |
+| `F-12` Login Rate Limit (`POST /api/auth/login`) | 6th consecutive failed login for one email returns `429 RATE_LIMITED` + lockout banner (`BR-20`, `BR-21`, `NFR-08`) | Built and released in `v0.4.0-sprint3`. Live check on `17211cf`: S3 PASS (tries 1–5 → 401, 6–7 → 429, `Retry-After: 900`), S4 PASS (20 parallel → 5 × 401, 15 × 429). Live on `v1.0.0` (`food-order-00020-8ss`, 10 Dec): tries 1–5 → 401, 6–7 → 429, `Retry-After: 900` — **PASS** (`evidence/live-checks-v1.0.0.txt`); EN-009_P3 RT-09 PASS with minor UI finding #266. Video at 2:14 |
+| Lab 7 `C-1` Max 15 Items on Live URL | Live Cloud Run UI & `400 VALIDATION_ERROR` rejection at 16 total items | Live checks L1–L8 PASS on `v0.3.0-rc1` (PR #229); same code in `v1.0.0`. EN-009_P3 RT-04 PASS on `v1.0.0` (order #27, 15 items, ฿825.00); video at 2:14 |
+| Live `v1.0.0` Cloud Run E2E Walkthrough | Updated screenshots on `https://food-order-d4jdyxqbca-as.a.run.app` replacing staging screenshots above | **Done** 13 Dec: Demo 6 below (revision `food-order-00021-9xr`) |
+
+### Demo 6 — Live `v1.0.0` after the redeploy (13 Dec 2026, revision `food-order-00021-9xr`)
+
+Version: `v1.0.0` `ab63b62` on https://food-order-d4jdyxqbca-as.a.run.app. Steps: EN-009_P3 created orders #24–#28 on 12 Dec (revision `food-order-00020-8ss`) → we re-ran the Deploy demo workflow (run `49111642869`, new revision) → vieng logged in by hand as Alice, then as staff, and read everything back (13 Dec, 13:29 UTC). Full-size PNGs; no password on screen.
+
+1. **Customer data survives (NFR-04, FR-07, FR-08).** Alice, **My orders**: expected #27 PLACED/Unpaid ฿825.00, #25 CANCELLED/Refunded ฿55.00, #24 PICKED_UP/Paid ฿185.00. Actual: the same.
+
+![Alice's My orders on the new revision: #27, #25, #24 unchanged](evidence/redeploy-13dec/P1-alice-my-orders-after-redeploy.png)
+
+2. **Payment record survives (F-08, BR-14, BR-15).** Order #24: Latte ×2 + Americano ×1 = ฿185.00, "Picked up. Enjoy!", Paid ฿185.00 (simulated). Actual: as expected.
+
+![Order #24 detail: PICKED_UP, Paid ฿185.00, simulated payment](evidence/redeploy-13dec/P2-alice-order24-after-redeploy.png)
+
+3. **Sales survive (F-10, BR-17..19).** Staff, **Sales**: 12 Dec = 1 order, ฿185.00 (same as EN-009_P3 RT-07); 11 Dec = 1 order, ฿185.00 from their first run; top items Latte ×4, Americano ×2. Actual: as expected.
+
+![Sales summary on the new revision: 12 Dec 1 order ฿185.00](evidence/redeploy-13dec/P6-staff-sales-after-redeploy.png)
+
+4. **Operator data survives (F-06, F-11).** Staff searches `bob`: #26 REJECTED/Refunded ฿75.00 and #28 PLACED/Unpaid ฿50.00 (plus Bob's 11 Dec orders #21, #23). Actual: as expected.
+
+![Operator queue search "bob" on the new revision: #26 rejected and refunded, #28 placed](evidence/redeploy-13dec/P7-staff-queue-search-bob-after-redeploy.png)
+
+5. **Access rules on the new revision (FR-04, NFR-02, NFR-03).** Alice `GET /api/operator/sales` → 403 FORBIDDEN; Alice `GET /api/orders/26` (Bob's order) → 404 "Order not found."; logged out `GET /api/orders` → 401 UNAUTHENTICATED. Actual: as expected, each in the one error format.
+
+![403 FORBIDDEN for a customer on the sales API](evidence/redeploy-13dec/P3-alice-api-sales-403.png)
+![404 NOT_FOUND for another customer's order](evidence/redeploy-13dec/P4-alice-api-order26-404.png)
+![401 UNAUTHENTICATED when logged out](evidence/redeploy-13dec/P5-loggedout-api-orders-401.png)
