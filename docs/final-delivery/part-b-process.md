@@ -1,6 +1,6 @@
 # Final Delivery Part B — Engineering process and team evidence
 
-Every fact here comes from `gh` or `git` (IDs, dates, SHAs), checked on 10 Dec 2026. Times are UTC as GitHub shows them. Repo: https://github.com/vienggd/Food-order. Board: https://github.com/users/vienggd/projects/4. Handout: Final Delivery sections 3.2 and 4.2 (release/history table, two Issue/PR chains from different sprints, contributions, AI-use declaration). Cells marked **PENDING `v1.0.0`** can only be filled after the final release.
+Every fact here comes from `gh` or `git` (IDs, dates, SHAs), checked on 10 Dec 2026 (release rows rechecked 13 Dec 2026). Times are UTC as GitHub shows them. Repo: https://github.com/vienggd/Food-order. Board: https://github.com/users/vienggd/projects/4. Handout: Final Delivery sections 3.2 and 4.2 (release/history table, two Issue/PR chains from different sprints, contributions, AI-use declaration).
 
 ## B1. Release / history table
 
@@ -15,7 +15,7 @@ Every fact here comes from `gh` or `git` (IDs, dates, SHAs), checked on 10 Dec 2
 | Release candidate | tag `v0.3.0-rc1` | Lab 7 docs [#231](https://github.com/vienggd/Food-order/pull/231)..[#235](https://github.com/vienggd/Food-order/pull/235) | 2026-11-28 | `92dae6e` | deploy run `46132458828` success |
 | Sprint 3 release | `sprint3` -> `main`, tag `v0.4.0-sprint3` | [#245](https://github.com/vienggd/Food-order/pull/245) (vieng author, ninja approved, CI `test-and-docker` success) | 2026-11-28 13:49 | `17211cf` | F-10, F-12, F-09 E2E, NFR-09; deploy run `46151557649` success, revision `food-order-00019-gpq` |
 | Final staging | `final` (from `main` `17211cf`) | [#250](https://github.com/vienggd/Food-order/pull/250), [#252](https://github.com/vienggd/Food-order/pull/252), [#254](https://github.com/vienggd/Food-order/pull/254), [#256](https://github.com/vienggd/Food-order/pull/256), [#258](https://github.com/vienggd/Food-order/pull/258) and this Part A/B/C PR | 2026-12 | `final` tip `559b225` when written | documents only, no code change |
-| Final release | `final` -> `main`, tag `v1.0.0` | **PENDING `v1.0.0`** | **PENDING `v1.0.0`** | **PENDING `v1.0.0`** | vieng opens the release PR on 11 Dec |
+| Final release | `final` -> `main`, tag `v1.0.0` | [#261](https://github.com/vienggd/Food-order/pull/261) (vieng author, ninja approved) | 2026-12-10 16:12 | `ab63b62` (tag `v1.0.0`) | Deploy demo run `48589835132` success (16:12–16:18), revision `food-order-00020-8ss`. Later docs-only PRs into `final`: [#263](https://github.com/vienggd/Food-order/pull/263), [#265](https://github.com/vienggd/Food-order/pull/265) |
 
 Merge rule used throughout: normal merge commits, never squash; the author never approves their own PR; protected `main` needs a PR and 1 approval. Of 132 merged PRs, 130 have an approval from the other student. The 2 without one are #13 and #15 (both by vieng, 5 Nov, before the review rule was in place).
 
@@ -78,14 +78,14 @@ Issues from the other team (EN-009_P3, Lab 6 UAT): `songt888` 7, `stickkersz` 6.
 | Sprint 2 | F-06 cancel/reject (#102, #120, #144), F-07 fulfilment (#144), F-09/F-11 contracts (#118) and code (#147, #151, #158) | F-05 menu management (#95, #113), F-08 payment (#115, #136, #154), F-10/F-12 contracts (#106), living docs, release PR #210 |
 | Sprint 3 | F-09 picker E2E (#226), NFR-09 axe + keyboard and UAT fixes #130/#131/#133 (#227), flaky locator fix (#239), traceability and features v4 (#237), review that found the F-12 race (#223) | F-10 sales summary (#221), F-12 rate limit (#223), SRS/SDS and release notes (#241, #244, #247), release PR #245 |
 | Lab 5 / 6 / 7 | Lab 6 Part B (UAT of the partner app); Lab 7 C-1 contract and code (#103, #112), metrics, live checks L1–L8 (#229) | Lab 5 cloud, CI and deploy; Lab 6 test plan, triage and fixes; Lab 7 readiness and report |
-| Final delivery | Parts A (completion table), B, C (this PR) | README (#252), UAT re-test pack (#250), Parts D and E (#254), PDF script (#256), cover (#258), release `v1.0.0` (**PENDING `v1.0.0`**) |
+| Final delivery | Parts A (completion table), B, C (this PR) | README (#252), UAT re-test pack (#250), Parts D and E (#254), PDF script (#256), cover (#258), release `v1.0.0` ([#261](https://github.com/vienggd/Food-order/pull/261), `ab63b62`), v1.0.0 test run and live checks (#263) |
 | Review | reviews vieng's PRs with a "What I checked" comment | same for ninja's PRs |
 
 ## B5. AI-use declaration (short)
 
 Both students use Claude Code worker sessions (one per student) to draft contracts, tests, code and documents and to write review comments; vieng's side also used Antigravity with Playwright. Every PR is reviewed and merged by the other student's side. UAT runs recorded in Lab 6 that were AI-driven are labeled as such in their records. In the Sprint 3 live checks no AI typed a password. No passwords, tokens or secrets are stored in the repo, Issues or PDF.
 
-## Open items (only after `v1.0.0`)
+## Release facts (after `v1.0.0`)
 
-- Final release PR `final` -> `main`, merge time and commit, tag `v1.0.0`, deploy run and revision: **PENDING `v1.0.0`**.
-- Final test run, UAT re-test by EN-009_P3 (12 Dec), redeploy check and video link: in Parts A, C, D and E, **PENDING `v1.0.0`**.
+- Final release PR [#261](https://github.com/vienggd/Food-order/pull/261) `final` -> `main`, merged 2026-12-10 16:12 UTC as `ab63b62`, tag `v1.0.0` = `ab63b62`. Deploy demo run `48589835132` (push, success), revision `food-order-00020-8ss`.
+- Final test run, UAT re-test by EN-009_P3 (12 Dec, [songt888/event-registration-system#280](https://github.com/songt888/event-registration-system/issues/280), finding [#266](https://github.com/vienggd/Food-order/issues/266)), redeploy check and video link: see Parts A, C, D and E.
