@@ -5,8 +5,8 @@
 - Independent testers: **EN-009_P3** — Kirakit Kingkaew and Nattakit Prasertsak (our Lab 6 UAT partners).
 
 ## What to test
-- **Version:** tag **`v1.0.0`** on `main`, commit `________` (filled in when the release is deployed). Write this commit in every result row.
-- **Live URL:** https://food-order-d4jdyxqbca-as.a.run.app — Cloud Run revision `________`.
+- **Version:** tag **`v1.0.0`** on `main`, commit `ab63b62`. Write this commit in every result row.
+- **Live URL:** https://food-order-d4jdyxqbca-as.a.run.app — Cloud Run revision `food-order-00020-8ss`.
 - **Scope:** the complete product F-01..F-12 and the Lab 7 change C-1: login, menu, orders, operator queue, menu management, cancel / reject, preparing → ready → picked up, simulated payment and refunds, pickup slots, search / filter, sales summary, login lock.
 - **Contracts** (to judge expected results): public repo `vienggd/Food-order` — `docs/srs.md` (requirements and rules), `docs/features.md`, feature contracts under `docs/sprint_1`, `docs/sprint_2`, `docs/sprint_3`.
 - **Cases:** [`uat-retest-cases.md`](uat-retest-cases.md), RT-00..RT-10. About 40 minutes.

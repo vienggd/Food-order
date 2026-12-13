@@ -195,23 +195,23 @@ Why this re-test: the final delivery rubric (§3.4) asks us to reuse the Lab 6 U
 
 | ID | Tester | Date / time (UTC+7) | Version (`v1.0.0` commit) | Order numbers / inputs | Actual result | PASS / FAIL / BLOCKED | Screenshot |
 |---|---|---|---|---|---|---|---|
-| RT-00 | | | | S0 = , C0 = | | | |
-| RT-01 | | | | #N1 = | | | |
-| RT-02 | | | | #N2 = | | | |
-| RT-03 | | | | #N3 = | | | |
-| RT-04 | | | | #N4 = | | | |
-| RT-05 | | | | #N5 = , slot = | | | |
-| RT-06 | | | | | | | |
-| RT-07 | | | | | | | |
-| RT-08 | | | | | | | |
-| RT-09 | | | | email used = | | | |
-| RT-10 | | | | | | | |
+| RT-00 | Kirakit Kingkaew (A) | 12 Dec 10:08 | `ab63b62` | S0 = ฿0.00, C0 = 0 | `/api/ready` 200, database connected | **PASS** | — |
+| RT-01 | Kirakit Kingkaew (A) | 12 Dec 10:08 | `ab63b62` | #N1 = #24, ฿185.00 | pickup blocked while unpaid; paid → PICKED_UP, Paid after reload | **PASS** | step 4, step 8 |
+| RT-02 | Kirakit Kingkaew (A) | 12 Dec 10:08 | `ab63b62` | #N2 = #25, ฿55.00 | CANCELLED and Refunded after reload | **PASS** | step 4 |
+| RT-03 | Kirakit Kingkaew (A) | 12 Dec 10:08 | `ab63b62` | #N3 = #26, ฿75.00 | short reason refused; REJECTED and Refunded, reason kept | **PASS** | — |
+| RT-04 | Kirakit Kingkaew (A) | 12 Dec 10:08 | `ab63b62` | #N4 = #27, ฿825.00 | 10-per-item and 15-per-order limits held; Croissant sold out | **PASS** | step 3 |
+| RT-05 | Kirakit Kingkaew (A) | 12 Dec 10:08 | `ab63b62` | #N5 = #28, ฿50.00, slot = 10:30 | closed slots disabled; pickup 10:30 kept | **PASS** | — |
+| RT-06 | Nattakit Prasertsak (B) | 12 Dec 12:20–12:43 | `ab63b62` | #25, #27, `ali`, `zzzz` | filter and search correct; "No orders match your search." | **PASS** | — |
+| RT-07 | Nattakit Prasertsak (B) | 12 Dec 12:20–12:43 | `ab63b62` | 12 Dec | 1 order, ฿185.00 (S0 + ฿185.00, C0 + 1); Latte ×2, Americano ×1 | **PASS** | Sales |
+| RT-08 | Nattakit Prasertsak (B) | 12 Dec 12:20–12:43 | `ab63b62` | #24 | 403 FORBIDDEN, "Order not found." / 404 NOT_FOUND, 401 UNAUTHENTICATED | **PASS** | step 2, step 3 |
+| RT-09 | Nattakit Prasertsak (B) | 12 Dec 12:20–12:43 | `ab63b62` | email used = `uat-lock-np@cafe.test` | tries 1–5 401, try 6 locked 15 min; form stays disabled for every email until reload (F-1, #266) | **PASS with finding** | step 2 |
+| RT-10 | Nattakit Prasertsak (B) | 12 Dec 12:20–12:43 | `ab63b62` | #24–#28 | all five orders and payment states read back after log in | **PASS** | — |
 
 **Screenshots we need** (no passwords visible; crop the address bar if it shows anything private):
 RT-01 step 4 (pickup blocked) and step 8 (picked up), RT-02 step 4 (refunded), RT-04 step 3 (15-item limit), RT-07 (sales), RT-08 step 2 and 3 (403 and "Order not found."), RT-09 step 2 (locked).
 
 ## Acceptance decision (signed by the testers)
 
-> Team EN-009_P3 re-tested Food-order `v1.0.0` (commit `________`, revision `________`) on ____ Dec 2026.
-> Decision: **Accepted** / **Accepted with findings** / **Not accepted**. Findings: ________
-> Signed: ________ (EN-009_P3), ________ (EN-009_P3)
+> Team EN-009_P3 re-tested Food-order `v1.0.0` (commit `ab63b62`, revision `food-order-00020-8ss`) on 12 Dec 2026.
+> Decision: **Accepted with findings**. Findings: F-1 (RT-09, minor, UI only) → vienggd/Food-order#266.
+> Signed: Kirakit Kingkaew (EN-009_P3), Nattakit Prasertsak (EN-009_P3), 12 Dec 2026 — `songt888/event-registration-system#280`.
